@@ -1,0 +1,45 @@
+#bite{color:var(--cream);background:radial-gradient(ellipse 41% 77% at 29% 45%,#793a1d 0%,#4c1d0c 42%,transparent 95%),linear-gradient(118deg,#200b06 0%,#30120b 72%,#220c06);overflow:hidden;isolation:isolate}
+#bite .bite-layout{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-rows:1fr auto auto 1fr;align-items:center;max-width:1350px;padding-block:clamp(38px,4vw,68px)}
+#bite .bite-intro,#bite .bite-actions{grid-column:1;padding-inline-start:6%}
+#bite .bite-intro{grid-row:2}
+#bite .bite-intro p:first-child{display:flex;align-items:center;gap:.55em;justify-content:flex-end;color:var(--accent);font:400 clamp(1.5rem,2.35vw,2.5rem)/1 Signature,cursive;transform:rotate(-3deg);transform-origin:right;margin-block-end:.6em}
+#bite .bite-intro p:first-child:before{content:'';display:block;width:1.5em;height:1px;background:currentColor}
+#bite .bite-intro h2{font-size:clamp(2.65rem,5.05vw,5.8rem)}
+#bite:lang(ar) .bite-intro h2{font-size:clamp(3.4rem,6vw,6.2rem)}
+#bite .bite-intro p:last-child{margin-top:.8em;color:#ffe8d6;font-size:clamp(1rem,1.45vw,1.4rem)}
+#bite .bite-stage{grid-column:2;grid-row:1/-1}
+#bite .bite-cookie{display:block;position:relative;direction:ltr;width:100%;aspect-ratio:1000/780;border-radius:45%;user-select:none;-webkit-user-select:none}
+#bite .bite-cookie::before{content:'';position:absolute;inset:83% 21% 5%;background:radial-gradient(ellipse,#1a0803d9 2%,transparent 70%);filter:blur(8px)}
+#bite .bite-cookie img{position:absolute;top:1.28%;width:38%;height:97.44%;left:12%;pointer-events:none;transform:translateX(13.68%);filter:drop-shadow(-6px 13px 16px #18050164)}
+#bite .bite-cookie img+img{left:50%;transform:translateX(-13.68%)}
+#bite .bite-glaze,#bite .bite-dust{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;overflow:visible}
+#bite .bite-dust{perspective:580px}
+#bite .bite-dust i{display:block;position:absolute;clip-path:polygon(0 40%,26% 0,81% 11%,100% 62%,75% 100%,12% 90%);background:linear-gradient(135deg,#ffe0a2,#bc6524 48%,#9d4617 54%,#591d08);aspect-ratio:1.2}
+#bite .bite-hint{direction:rtl;position:absolute;bottom:1.6%;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;gap:.68em;align-items:center;border:1px solid #ffcf9d84;border-radius:4em;padding:.67em 1.3em;background:#2b110be8;backdrop-filter:blur(7px);box-shadow:0 4px 22px #12050242;font-size:clamp(.875rem,1.11vw,1.1rem);transition:background .2s,border-color .2s}
+#bite .bite-hint svg{width:1.4em;height:1.4em;color:var(--accent)}
+#bite .bite-actions{grid-row:3;display:flex;gap:.9rem 1.55rem;align-items:center;margin-top:clamp(1.4rem,2.3vw,2.65rem);flex-wrap:wrap}
+#bite .bite-sound{font-size:.92rem;display:flex;align-items:center;gap:.5rem;color:#ffddb9;min-height:46px}
+#bite .bite-sound svg{width:1.38rem;height:1.38rem}
+#bite .bite-sound[aria-pressed=false] :is(span:last-child,path:last-child),#bite .bite-sound[aria-pressed=true] :is(span:nth-child(2),path:nth-child(2)){display:none}
+@media(hover:hover){
+ #bite .bite-cookie:hover .bite-hint,#bite .bite-cookie:focus-visible .bite-hint{background:#472012;border-color:#ffd1a7}
+ #bite .bite-sound:hover{color:white}
+}
+@media(min-width:741px) and (max-width:1030px){
+ #bite .bite-intro,#bite .bite-actions{padding-inline-start:0}
+ #bite .bite-actions{gap:6px 1rem}
+ #bite .bite-actions .btn{padding-inline:1.08em;font-size:.94rem}
+ #bite .bite-sound{font-size:.84rem}
+}
+@media(max-width:740px){
+ #bite{background:radial-gradient(ellipse 70% 47% at 50% 53%,#7f401f,#481c0c 55%,transparent),#29100a}
+ #bite .bite-layout{display:flex;flex-direction:column;text-align:center;padding-block:40px 32px;max-width:480px}
+ #bite .bite-intro,#bite .bite-actions{padding:0}
+ #bite .bite-intro p:first-child{justify-content:center;transform-origin:center}
+ #bite .bite-intro p:first-child:after{content:'';height:1px;width:1.5em;background:currentColor}
+ #bite .bite-intro p:last-child{margin-top:.45em}
+ #bite .bite-stage{width:111%;margin-top:16px}
+ #bite .bite-actions{width:100%;justify-content:center;gap:4px 18px}
+ #bite .bite-actions .btn{min-height:49px;padding-inline:1.2em;font-size:.95rem}
+ #bite .bite-sound{font-size:.84rem}
+}

@@ -1,0 +1,129 @@
+/* End of the taste challenge. The box itself is the four-piece editor. */
+.match-result{
+  grid-column:1/-1;display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;
+  padding:clamp(10px,2vw,25px) 2%;column-gap:4%;isolation:isolate
+}
+.final-heading,.final-order{grid-column:1;justify-self:center;width:min(100%,450px)}
+.final-heading{grid-row:1;align-self:end}
+.final-heading .match-kicker{color:#874019;gap:.45rem;font-size:1.04rem;line-height:1.4;text-wrap:balance}
+.final-heading .match-kicker .icon{stroke-width:1.7;color:#874019;fill:#ffd591;transform:none}
+#match-winner{font-size:clamp(2.1rem,3.4vw,3.26rem);line-height:1.28;margin:.18em auto;text-wrap:balance}
+#match-winner:lang(ar){font-size:clamp(2.35rem,4.1vw,3.85rem)}
+#match-guide{font-size:1.04rem;color:#633622;line-height:1.55;text-wrap:balance}
+.final-stage{
+  width:100%;max-width:508px;justify-self:center;grid-column:2;grid-row:1 / span 2;
+  position:relative;isolation:isolate;
+  background:radial-gradient(ellipse closest-side,#ffdda7b8 15%,#f8cca369 63%,transparent 100%)
+}
+.final-stage::before,.final-stage::after{content:"";pointer-events:none;position:absolute;z-index:-1}
+.final-stage::before{
+  inset:18% 3%;border-radius:50%;transform:rotate(-19deg);border:1px dashed #c5895255;
+  box-shadow:0 0 0 10px #fff8ed,0 0 0 11px #d299651f
+}
+.final-stage::after{
+  width:6%;aspect-ratio:1;inset:23% auto auto 4%;background:#c77e39;
+  clip-path:polygon(50% 0,60% 37%,100% 50%,60% 60%,50% 100%,39% 61%,0 50%,39% 38%)
+}
+#challenge-carton .swap-mark{
+  width:clamp(25px,22%,34px);aspect-ratio:1;display:grid;place-items:center;position:absolute;
+  bottom:1%;left:7%;border:1px solid #f2c695;border-radius:50%;background:#fff7e9;
+  box-shadow:0 2px 6px #37170669;color:#5e2b12;pointer-events:none;
+  transform:rotate(calc(-1 * var(--cb-spin)));transition:background .2s
+}
+#challenge-carton .swap-mark svg{width:56%;height:56%;stroke-width:2}
+#challenge-carton .cb-piece:focus-visible{outline:3px solid #13110c;outline-offset:3px;box-shadow:0 0 0 4px #fff1ce}
+.final-order{grid-row:2;align-self:start;display:flex;flex-direction:column;align-items:center}
+.final-selection{
+  color:var(--ink);font-weight:700;line-height:1.62;text-wrap:balance;
+  font-size:1.16rem;margin:1.2rem auto .15rem
+}
+.final-order :is(button,a){font-weight:700;min-height:44px;line-height:1.46}
+.final-order .match-gift,.final-cart,.final-share,.share-match,.copy-match,.match-actions{display:flex;align-items:center;justify-content:center;gap:9px}
+.match-gift{color:#84431d;font-size:.96rem;padding:.3rem .65rem}
+.final-order .match-gift .icon{width:20px;height:20px}
+.final-cart,.share-match,.copy-match{border-radius:32px;padding:.56rem .92rem;font-size:1.025rem;transition:background .2s,color .2s,transform .2s}
+.final-order .final-cart{width:100%;min-height:54px;background:var(--ink);color:var(--paper);margin:.68rem auto .65rem}
+.final-share{width:100%}
+.final-order :is(.copy-match,.share-match){border:1.3px solid #26734c;background:#fffcf6;color:#0f583a;min-height:50px}
+.share-match{flex:1;text-wrap:balance}
+.copy-match{width:50px;padding:0;flex:none}
+.copy-match .icon{width:21px;height:21px}
+.final-disclosure,.match-copy-state{margin:.76rem 0 .22rem;color:#75452c;font-size:.9rem;line-height:1.54;text-wrap:balance}
+.match-copy-state{font-weight:700;color:#165432}
+.match-copy-url{width:100%;border-radius:12px;padding:9px 14px;border:1px solid #b68961;font-size:1rem}
+.match-actions{width:100%;flex-wrap:wrap;gap:0 1.25rem;margin-top:.22rem}
+.match-actions button{font-size:.91rem;text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#bd8561;color:#753711}
+.match-actions button:only-child{margin-inline:auto}
+#challenge:has(.match-result:not([hidden]))>small{margin-top:0}
+@media(hover:hover){
+ #challenge-carton button:hover .swap-mark{background:#ffca93}
+ .final-cart:hover{background:#663215;transform:translateY(-2px)}
+ .final-order :is(.share-match,.copy-match):hover{background:#e9f4e7}
+ .match-gift:hover,.match-actions button:hover{text-decoration:underline;text-underline-offset:.24em;color:#421809}
+}
+
+/* The ten options fit in two columns, with a single tap to replace one roll. */
+html:has(#match-picker[open]){overflow:hidden}
+#match-picker{
+  width:min(540px,94vw);max-width:none;padding:0;margin:auto;
+  max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);
+  border:0;border-radius:26px;box-shadow:0 16px 66px #240b0340;overflow:auto;
+  color:var(--ink);background:var(--paper);text-align:start;overscroll-behavior:contain
+}
+#match-picker::backdrop{background:#1d0b06a6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#match-picker[open]{animation:show-cart .24s ease-out}
+.swap-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:1;padding:17px 21px 14px;background:var(--paper)}
+#swap-index{font-size:.88rem;line-height:1.4;color:#84431d;font-weight:700}
+#swap-title{font-size:1.7rem;line-height:1.32;margin-top:.14rem}
+.swap-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#efe1d0;flex:none}
+.swap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:4px 18px 22px}
+.swap-grid button{
+  position:relative;display:flex;align-items:center;text-align:start;padding:7px;gap:.65rem;
+  background:#fffdf9;border:1px solid #e9cfb1;border-radius:18px;color:var(--ink);font-size:1rem;
+  line-height:1.42;font-weight:700;overflow-wrap:anywhere;min-height:68px
+}
+.swap-grid button[aria-pressed=true]{background:#feead0;border:1px solid #743207;box-shadow:inset 0 0 0 1px #743207}
+.swap-grid button[aria-pressed=true]:after{
+  content:"✓";color:white;background:#653313;font:700 14px/1 Arial;
+  display:grid;place-items:center;position:absolute;bottom:4px;inset-inline-start:4px;
+  height:20px;width:20px;border-radius:50%;border:1.5px solid #fff4e4
+}
+.swap-grid img{display:block;width:clamp(44px,13vw,60px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;flex:none}
+@media(hover:hover){.swap-grid button:hover{border-color:#874019;background:#fae7d1}}
+@media(max-width:850px){
+ .match-result{grid-template-columns:1fr 1fr;column-gap:2%;padding-inline:0}
+ .final-order .share-match{font-size:.96rem;gap:6px;padding-inline:.7rem}
+ .final-heading #match-winner{font-size:2rem}
+ .final-heading #match-winner:lang(ar){font-size:2.6rem}
+}
+@media(max-width:740px){
+ .match-result{display:flex;flex-direction:column;padding:0;gap:0}
+ .final-heading,.final-order{align-self:center}
+ .final-stage{width:min(94%,327px,36svh);min-width:min(255px,92%);margin:.3rem auto .1rem}
+ .final-heading .match-kicker{font-size:.94rem}
+ .final-heading #match-winner{font-size:clamp(1.78rem,8vw,2.4rem);margin-block:.15em}
+ .final-heading #match-winner:lang(ar){font-size:clamp(2.1rem,9vw,2.65rem)}
+ #match-guide{font-size:.96rem}
+ .final-selection{font-size:1.04rem;margin:.1rem auto 0}
+ .final-order .final-cart{margin:.42rem auto .58rem;min-height:50px}
+ .final-share{gap:8px}
+ .final-order :is(.share-match,.copy-match){min-height:48px}
+ .final-order .copy-match{width:48px}
+ .final-disclosure{font-size:.87rem;margin:.65rem auto .1rem}
+ .match-actions{margin:0;gap:0 1rem}
+ .match-actions button{font-size:.895rem}
+}
+@media(max-width:460px){
+ #match-picker{margin:auto auto max(10px,env(safe-area-inset-bottom));border-radius:22px}
+ .swap-heading{padding:14px 15px 10px}
+ .swap-grid{gap:8px;padding:4px 12px 16px}
+ .swap-grid button{font-size:.925rem;gap:.4rem;padding:6px 5px;border-radius:16px;min-height:62px}
+ #swap-title{font-size:1.48rem}
+}
+@media(max-width:345px){.swap-grid button{font-size:.88rem;gap:5px}.swap-grid img{width:38px}}
+@media(max-width:390px){html[data-a11y-size] .swap-grid{grid-template-columns:minmax(0,1fr)}}
+html[data-a11y-contrast] :is(.final-disclosure,.match-gift,.match-actions button,#match-guide,#swap-index){color:#130600}
+html[data-a11y-contrast] :is(.swap-grid button,.share-match,.copy-match){color:black;border-color:black}
+html[data-a11y-contrast] .swap-grid button[aria-pressed=true]{background:#ffe2a8}
+@media(prefers-reduced-motion:reduce){#match-picker[open]{animation:none}}

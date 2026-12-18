@@ -1,0 +1,34 @@
+.cb-scene{position:relative;width:100%;aspect-ratio:1/1;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cb-scene .cb-content,.cb-scene .cb-base,.cb-scene .cb-lip,.cb-scene .cb-sweets,.cb-scene .cb-panel,.cb-scene .cb-panel .cb-silk{position:absolute;inset:0}
+.cb-scene .cb-content{transform-origin:50% 58%;transition:transform .75s .16s cubic-bezier(.32,.04,.2,1)}
+.cb-scene svg{display:block;overflow:visible;width:100%;height:100%;max-width:none}
+.cb-scene .cb-base{z-index:1;pointer-events:none}
+.cb-scene .cb-sweets{z-index:2;pointer-events:none}
+.cb-scene .cb-lip{z-index:3;pointer-events:none}
+.cb-scene .cb-joint{z-index:4;position:absolute;left:51.212121%;top:59.696969%;width:72.727273%;height:55.454545%;transform-origin:0 0;transform-style:preserve-3d;pointer-events:none;transform:perspective(var(--cb-depth,1500px)) rotateX(34deg) rotateZ(-6deg) translate(-50%,-50%) rotateX(81deg);transition:transform .84s .05s cubic-bezier(.23,.7,.2,1)}
+.cb-scene .cb-panel{border-radius:2.8% 2.8% 1% 1%;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:#eabd78;box-shadow:inset 0 0 0 1px #4e2511,inset 0 0 0 3px #b87443,0 2px 1px #4d1d09;pointer-events:none}
+.cb-scene .cb-panel:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.32;background:repeating-linear-gradient(28deg,transparent,transparent 1px,#edb67624 1px,#edb67624 2px,transparent 2px,transparent 4px),repeating-linear-gradient(-30deg,transparent,transparent 2px,#42180b28 2px,#42180b28 3px)}
+.cb-scene .cb-inner{transform:rotateX(180deg);background:radial-gradient(ellipse at 46% 12%,#88432835,transparent 66%),linear-gradient(98deg,#562415,#883f1f 27%,#703017 58%,#472010);box-shadow:inset 0 0 0 1px #4e2511,inset 0 0 0 3px #c28b58,inset 0 -8px 11px #34170480,0 -2px 1px #dda66f}
+.cb-scene .cb-outer{transform:translateZ(.5px);border-radius:1% 1% 2.8% 2.8%;background:radial-gradient(ellipse at 50% 40%,#964d2944,transparent 70%),linear-gradient(112deg,#59200d,#74351d 32%,#5e2816 63%,#42170d)}
+.cb-scene .cb-panel img{position:absolute;display:block;max-width:none;height:auto;filter:drop-shadow(0 2px 1px #371106aa);left:27%;top:48%;width:46%;transform:translateY(-50%) scaleY(1.88)}
+.cb-scene .cb-outer img{left:11.4%;top:50%;width:45%;transform:translateY(-50%) scaleY(1.18)}
+.cb-scene .cb-silk{opacity:0;pointer-events:none;transition:transform .29s ease,opacity .15s ease}
+.cb-scene .cb-panel .cb-silk{transform:scale(1.25);transform-origin:77% 50%;filter:drop-shadow(3px 6px 4px #32130270)}
+.cb-scene.cb-closed .cb-silk{opacity:1;transform:none;transition:opacity .32s .69s ease,transform .44s .65s cubic-bezier(.16,.8,.26,1.22)}
+.cb-scene.cb-closed .cb-joint{transform:perspective(var(--cb-depth,1500px)) rotateX(34deg) rotateZ(-6deg) translate(-50%,-50%) rotateX(0deg);transition:transform .78s cubic-bezier(.41,.02,.33,1)}
+.cb-scene.cb-closed .cb-content{transform:translateY(-13%) scale(1.09);transition-delay:0s}
+.cb-scene.cb-closed .cb-piece{pointer-events:none}
+.cb-scene button.cb-piece{display:block;position:absolute;border:none;outline-offset:2px;padding:0;margin:0;border-radius:42%;min-width:0;min-height:0;background:none;box-shadow:none;cursor:pointer;pointer-events:auto;transform:rotate(var(--cb-spin));transition:transform .24s ease;touch-action:manipulation}
+.cb-scene .cb-piece img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 1px #73310a57) drop-shadow(2px 4px 3px #57240732)}
+.cb-scene button.cb-piece:focus-visible{outline:3px solid #9d491f}
+@media(hover:hover){.cb-scene button.cb-piece:hover{transform:translateY(-5%) rotate(var(--cb-spin)) scale(1.05)}}
+.cb-scene button.cb-piece:active{transform:scale(.94) rotate(var(--cb-spin))}
+.cb-scene button.cb-added img{animation:cb-land .56s cubic-bezier(.2,.65,.35,1) both}
+@keyframes cb-land{
+  0%{transform:translate(16%,-60%) rotate(16deg) scale(.72);opacity:0}
+  42%{opacity:1;transform:translateY(-11%) scale(1.04)}
+  67%{transform:translateY(1.5%) scale(.98,.94)}
+  84%{transform:translateY(-3%) scale(1,1.025)}
+  100%{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.cb-scene *{animation:none!important;transition:none!important}}

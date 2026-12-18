@@ -1,0 +1,31 @@
+/* The direct WhatsApp draft is an alternative to the full order form. */
+#basket[data-page="cart"] .sheet-foot{padding-block:.78rem calc(.55rem + env(safe-area-inset-bottom))}
+#basket[data-page="cart"] #note{margin-bottom:.65rem;line-height:1.5}
+#basket[data-page="cart"] .sheet-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem}
+#basket .wa-quick{
+  display:flex;align-items:center;justify-content:center;gap:.58rem;
+  min-height:54px;padding:.7rem 1rem;border-radius:32px;background:#146847;color:white;
+  font-size:1.05rem;line-height:1.45;font-weight:700;text-align:center;text-wrap:balance
+}
+#basket .wa-quick .icon{width:23px;height:23px}
+#basket[data-page="cart"] .advance{
+  min-height:44px;padding:.45rem .3rem;color:var(--ink);background:none;
+  text-decoration:underline;text-underline-offset:.25em;font-size:.94rem;text-wrap:balance
+}
+@media(hover:hover){
+  #basket .wa-quick:hover{background:#0c523a}
+  #basket[data-page="cart"] .advance:hover{background:#f4e5d0}
+}
+@media(max-height:540px){
+  #basket[data-page="cart"] .sheet-foot{padding-block:.4rem max(.4rem,env(safe-area-inset-bottom))}
+  #basket[data-page="cart"] #note{line-height:1.35;margin-block:0 .4rem}
+  #basket .wa-quick{min-height:46px;padding-block:.42rem}
+  #basket[data-page="cart"] .sheet-actions{display:flex;flex-wrap:wrap}
+  #basket[data-page="cart"] .sheet-actions>*{flex:1 1 205px}
+}
+@media(max-height:420px) and (max-width:490px){
+  #basket[data-page="cart"] .sheet{overflow-y:auto}
+  #basket[data-page="cart"] .sheet-main{overflow:visible;flex-shrink:0}
+}
+html[data-a11y-contrast] #basket .wa-quick{background:black;color:white}
+@media(forced-colors:active){#basket .wa-quick{border:2px solid LinkText}}

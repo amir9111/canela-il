@@ -1,0 +1,66 @@
+/* Keep the offer and both primary actions together, even on short phone screens. */
+#roll-offer-hero:not([hidden]){
+  display:flex;align-items:center;justify-content:space-between;gap:.75em;
+  width:26.5em;max-width:100%;padding:.74em 1em;
+  margin-top:clamp(1.9rem,3vw,3.5rem);text-align:start;
+  color:var(--cream);background:linear-gradient(110deg,#321309f2,#552911ed);
+  border:1px solid #ffc78e80;border-radius:1em;
+  box-shadow:inset 0 1px 0 #fff4d80f,0 5px 18px #15070326;
+  line-height:1.45;font-size:clamp(1rem,1.15vw,1.2rem);
+  animation:rise .7s .22s backwards;
+  transition:background-color .2s,border-color .2s
+}
+#roll-offer-hero:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#home #roll-offer-hero:not([hidden])+.tagline{display:none}
+#home #roll-offer-hero:not([hidden])~.buttons{margin-top:1.1rem}
+#roll-offer-hero .promo-copy{min-width:0}
+#roll-offer-hero .promo-main{
+  display:flex;align-items:baseline;flex-wrap:wrap;
+  column-gap:.5em;line-height:1.28;font-variant-numeric:tabular-nums
+}
+#roll-offer-hero strong{font-size:1.08em}
+#roll-offer-hero .promo-amount{font-weight:700;color:#ffca8f;font-size:1.43em;white-space:nowrap}
+#roll-offer-hero del{color:#f6ddca;font-size:.95em;text-decoration-thickness:.09em;white-space:nowrap}
+#roll-offer-hero .promo-limit{display:block;color:#ffe5cc;font-size:.88em;margin-top:.15em}
+#roll-offer-hero time{unicode-bidi:isolate;white-space:nowrap}
+#roll-offer-hero .promo-action{
+  display:flex;align-items:center;justify-content:center;gap:.4em;
+  font-weight:700;font-size:.95em;color:var(--accent);
+  border-inline-start:1px dashed #ffd1a576;min-height:2.8em;padding-inline-start:1em
+}
+#roll-offer-hero .promo-action svg{flex:none;width:1.16em;transition:transform .21s}
+@media(hover:hover){
+ #roll-offer-hero:not([hidden]):hover{border-color:#ffd0a0}
+ #roll-offer-hero:hover .promo-action svg{transform:translateX(-3px)}
+}
+@media(max-width:900px){
+ #roll-offer-hero:not([hidden]){font-size:.94rem;gap:.6em;padding:.65em .83em}
+ #roll-offer-hero .promo-action{padding-inline-start:.74em}
+}
+@media(max-width:740px){
+ #roll-offer-hero:not([hidden]){
+   width:min(100%,379px);margin:clamp(1.42rem,6.5vw,1.9rem) auto 0;
+   font-size:clamp(.92rem,3.88vw,1.05rem)
+ }
+ #home #roll-offer-hero:not([hidden])~.buttons{margin-top:.9rem}
+}
+@media(max-width:376px){
+ #roll-offer-hero:not([hidden]){padding-inline:.68em;gap:.44em}
+ #roll-offer-hero .promo-main{column-gap:.37em}
+ #roll-offer-hero .promo-action{padding-inline-start:.5em;gap:.25em;font-size:.9em}
+ #roll-offer-hero .promo-action svg{width:1em}
+}
+@media(max-width:337px){
+ #roll-offer-hero .promo-action svg{display:none}
+ #roll-offer-hero .promo-main{column-gap:.27em}
+}
+@media(max-width:740px) and (max-height:730px){
+ #roll-offer-hero:not([hidden]){padding-block:.5em;margin-top:1.2rem}
+ #home #roll-offer-hero:not([hidden])~.buttons{margin-top:.7rem}
+}
+html[data-a11y-size] #roll-offer-hero .promo-action{overflow-wrap:anywhere;min-width:4em}
+html[data-a11y-contrast] #roll-offer-hero:not([hidden]){background:#000;border-color:#fff}
+html[data-a11y-contrast] #roll-offer-hero :is(.promo-limit,del){color:white}
+@media(forced-colors:active){
+ #roll-offer-hero:not([hidden]){border-color:ButtonText}
+}

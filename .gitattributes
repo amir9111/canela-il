@@ -1,0 +1,7 @@
+* text=auto eol=lf
+dist/fonts/*.txt -text -whitespace
+*.woff binary
+*.webm binary
+*.mp4 binary
+*.webp binary
+*.jpg binary

@@ -1,0 +1,50 @@
+#cart-cookie{display:flex;align-items:center;gap:10px;padding:.65rem;background:#f7e7d5;border-radius:16px;margin:.87rem auto .28rem;text-align:start}
+#cart-cookie img{width:52px;height:52px;object-fit:cover;border-radius:13px}
+#cart-cookie strong,#cart-cookie span{display:block;line-height:1.45}
+#cart-cookie strong{font-size:.97rem}
+#cart-cookie span{color:#73422e;font-size:.84rem}
+#cart-cookie button,.cart-check,.service-send,.feedback-actions>*{display:flex;align-items:center;justify-content:center;line-height:1.4;gap:.48rem;font-weight:700;min-height:44px}
+#cart-cookie button{margin-inline-start:auto;background:var(--ink);color:white;font-size:.97rem;border-radius:2rem;padding:.5rem .76rem;white-space:nowrap;gap:.22rem}
+#cart-cookie .icon{width:18px}
+.cart-check{width:100%;margin:.25rem auto 0;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;color:#753c1e}
+.service-shelf{max-width:970px;margin-inline:auto}
+.service-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.46rem;border-block:1px solid #c48b644f;padding:1rem 0}
+.service-links button{display:flex;justify-content:center;text-align:start;gap:1rem;align-items:center;padding:.23rem .54rem;line-height:1.5}
+.service-links button+button{border-inline-start:1px solid #c58f626e}
+.service-links svg{height:32px;width:32px;color:#8d4d27}
+.service-links b,.service-links small{display:block}
+.service-links small{font-size:.9rem;color:#864623;text-decoration:underline;text-underline-offset:3px}
+.feedback{margin:0 auto;max-width:1150px;padding:2rem 0 4rem}
+.feedback-body{display:flex;justify-content:space-between;align-items:center;gap:1.7rem;border-block:1px solid #bf8d66a8;padding:1.8rem 1rem}
+.feedback h2{font-size:clamp(2rem,3.5vw,3rem);margin:0 0 .45rem}
+.feedback-body p{color:#6f3e26;line-height:1.7;text-wrap:balance}
+.feedback-actions{flex-shrink:0}
+.feedback-actions button,.service-send{border-radius:2rem;padding:.74rem 1.42rem;min-height:49px;color:#fff;background:var(--ink);width:100%}
+.feedback-actions a{width:100%;font-size:.93rem;margin-top:.26rem}
+.canela-service{width:min(92%,465px);max-width:100%;border-radius:24px;padding:1.4rem 1.6rem;max-height:92dvh;overscroll-behavior:contain;line-height:1.55}
+.canela-service[open]{animation:show-cart .26s ease-out}
+.service-heading{display:flex;align-items:center;justify-content:space-between;gap:.9rem;margin-bottom:.55rem}
+.service-heading h2{font-size:1.8rem;line-height:1.25}
+.service-heading button{width:44px;height:44px;border-radius:50%;background:#f5e8d7;display:grid;place-items:center;flex:none}
+.canela-service label{display:block;margin:.92rem 0 .36rem;font-weight:700}
+.canela-service :is(input:not([type="checkbox"]),select,textarea){width:100%;max-width:100%;min-width:0;border:1px solid #caa17b;border-radius:12px;font:inherit;line-height:1.5;background:white;color:var(--ink);padding:.55rem .8rem;min-height:47px}
+.canela-service textarea{resize:vertical}
+.canela-service p{font-size:.94rem;color:#653521;text-wrap:pretty}
+.canela-service .fb-consent{display:flex;gap:9px;align-items:start;font-size:.91rem}
+.fb-consent input{flex:none;width:20px;height:20px;accent-color:#803818}
+.canela-service [role=status]{font-weight:700;color:#a52816;margin-top:.6rem}
+.service-send{margin-top:1.2rem;background:#126847}
+@media(max-width:740px){
+ .service-shelf{width:94%}
+ .service-links{gap:0;padding:.83rem 0}
+ .service-links button{flex-direction:column;gap:.32rem;text-align:center;font-size:.94rem;padding:.35rem .19rem}
+ .service-links svg{height:26px;width:26px}
+ .service-links small{font-size:.78rem;line-height:1.6}
+ .feedback{padding:1.6rem 0}
+ .feedback-body{flex-direction:column;text-align:center;gap:.94rem;padding:1.45rem .5rem}
+ .canela-service{padding:1.1rem;margin:auto auto max(1rem,env(safe-area-inset-bottom))}
+ .rp-title .sprig{flex:none}
+}
+@media(max-width:360px){#cart-cookie img{width:40px;height:40px}#cart-cookie{gap:6px;padding:.54rem}#cart-cookie button{font-size:.91rem;padding:.48rem .56rem}.service-links button{font-size:.83rem}}
+html[data-a11y-contrast] :is(.service-send,.feedback-actions button,#cart-cookie button){background:black;color:white}
+html[data-a11y-contrast] :is(.service-links small,.canela-service p,#cart-cookie span,.cart-check,.feedback-body p){color:black}

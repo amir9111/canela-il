@@ -1,0 +1,46 @@
+name: Publish Canela
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canela-il-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'amir9111/canela-il' &&
+      !github.event.repository.fork &&
+      (github.event.repository.private == false || vars.CANELA_FREE_CONFIRMED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Select Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build both languages and test the checkout
+        run: |
+          npm run build
+          npm test
+          for script in dist/*.js; do node --check "$script"; done
+      - name: Install the locked Wrangler version
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Publish and verify canela-il.pages.dev
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/publish.mjs

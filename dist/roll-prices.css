@@ -1,0 +1,11 @@
+#roll-pricing,.roll-rate,#roll-subtotal{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px}
+#roll-pricing{justify-content:space-between;color:var(--ink);font-size:.94rem;line-height:1.5;margin-block-end:10px;font-variant-numeric:tabular-nums}
+#roll-pricing strong{white-space:nowrap;font-size:1.08em}
+#roll-previous{font-size:.88em;color:#785039;white-space:nowrap}
+#roll-offer{color:#8a3b1c;font-size:.89em;font-weight:700}
+#roll-save b.pack-progress{border-radius:2em;padding-inline:10px;width:auto;white-space:nowrap}
+#roll-save:disabled b.pack-progress{background:#fff9f0}
+@media(max-width:374px),(max-height:519px){
+  #roll-pricing{font-size:.86rem;margin-block-end:6px}
+  #roll-save{font-size:.98rem;gap:8px}
+}

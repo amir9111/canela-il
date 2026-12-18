@@ -1,0 +1,17 @@
+/* One compact line for the box and its listed price, with room for text zoom. */
+.carton-rate {
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
+  gap:0 .46rem;min-height:1.8rem;line-height:1.48;text-align:center;text-wrap:balance;
+  color:#764023;font-weight:400;font-size:.92rem;font-variant-numeric:tabular-nums
+}
+.carton-rate strong,.carton-rate del{white-space:nowrap}
+.carton-rate strong{font-size:1.22rem;color:var(--ink)}
+.carton-rate del{text-decoration-thickness:1.4px}
+#box-price{margin-bottom:.48rem}
+#match-price{margin-block:.2rem .08rem}
+html[data-a11y-contrast] .carton-rate{color:#000}
+@media(max-width:740px){
+  .carton-rate{gap:0 .38rem;font-size:.9rem}
+  #match-price{margin:0}
+  #box .box-details{margin-bottom:0}
+}

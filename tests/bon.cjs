@@ -1,0 +1,57 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const js=name=>fs.readFileSync('dist/'+name+'.js','utf8');
+for(const lang of ['he','ar']){
+  const html=fs.readFileSync('dist/'+(lang==='ar'?'':'he/')+'index.html','utf8');
+  const content=html.match(/id="ticket-catalog">([^<]+)<\/script>/)[1];
+  const view={documentElement:{lang},addEventListener(){},getElementById:()=>({textContent:content})};
+  const sandbox={document:view,window:view,setTimeout(){}};
+  vm.createContext(sandbox);
+  vm.runInContext(js('prices')+js('ticket'),sandbox);
+  const ticket=view.CanelaTicket,prices=view.CanelaPrices;
+  const at=Date.parse('2026-12-31T21:59:59Z');
+  const rollFlavors=['classic','lotus','oreo','oreo','dubai','pistachio'];
+  const info={name:'Secret Person',city:'Secret City',wanted:'2027-01-02',extras:'Secret Note & # + 🍪 <br>\nHello',wallet:'PayBox'};
+  const pack={items:[0,0,0,0],flavors:['pistachio','pistachio','caramel','lotus'],person:'Secret Card',wish:'Secret Wish'};
+  const order={ref:'CN-ABC123',at,counts:[6,1,1,2,2,1,2],rollFlavors,packs:[pack],mode:'Q',info};
+  const quick=ticket.make(order),text=ticket.message(quick);
+  const base=6*30+25+25+2*40+2*30+100+2*60;
+  const due=prices.money(base+120);
+  assert.equal(quick.due[1],due);
+  assert.match(text,/Secret Card/);
+  assert.doesNotMatch(text,/Secret (Person|City|Note)|PayBox/);
+  assert.match(text,/31\/12\/2026 · 23:59/);
+  assert.ok(text.includes('2 × '+prices.money(60)+' = '+prices.money(120)));
+  assert.equal(quick.sums[0][1],String(6+1+4+2+2+4+24+4));
+  assert.ok(text.endsWith(quick.link));
+  const url=new URL(quick.link);
+  assert.equal(url.pathname,lang==='ar'?'/bon/':'/he/bon/');
+  assert.equal(url.search,'');
+  assert.equal(url.origin,'https://canela-il.pages.dev');
+  const reprint=ticket.make(ticket.decode(url.hash.slice(1)));
+  assert.equal(reprint.ref,order.ref);
+  assert.equal(reprint.due[1],due);
+  assert.equal(reprint.rows.length,8);
+  assert.doesNotMatch(ticket.message(reprint),/Secret|PayBox/);
+  assert.equal(ticket.make({...order,at:at+1000}).due[1],prices.money(base+120+6*5));
+  const full=ticket.make({...order,mode:'D'}),msg=ticket.message(full);
+  for(const field of ['Secret Person','Secret Note','Secret City','02/01/2027','PayBox','Secret Wish'])assert.ok(msg.includes(field),field);
+  assert.ok(full.sums.some(([,s])=>s===due));
+  assert.ok(!full.due[1].includes('₪'));
+  const fullCode=new URL(full.link).hash.slice(1);
+  assert.equal(fullCode,ticket.encode({...order,info:{},mode:'D',packs:[{items:pack.items,flavors:pack.flavors}]}));
+  assert.doesNotMatch(ticket.message(ticket.make(ticket.decode(fullCode))),/Secret|PayBox/);
+  const mixed={items:[0,1,2,3],flavors:['classic']};
+  const pending=ticket.make({...order,packs:[mixed]});
+  assert.ok(!pending.due[1].includes('₪'));
+  assert.ok(pending.sums.some(([,s])=>s===prices.money(base)));
+  const allUnknown=ticket.make({...order,packs:[mixed],counts:[],rollFlavors:[]});
+  assert.ok(!ticket.message(allUnknown).includes('₪'));
+  for(const bad of ['','--','foo',fullCode.slice(0,-2),fullCode.replace('ABC123','<span>'),fullCode.replace('-D-','-Z-')])assert.equal(ticket.decode(bad),null);
+  for(const pieces of [4,6,9]){
+    const data={...order,counts:[],rollFlavors:[],packs:[{items:Array(pieces).fill(0),flavors:Array(pieces).fill('classic')}]};
+    const same=ticket.make(ticket.decode(ticket.encode(data)));
+    assert.equal(same.due[1],prices.money(({4:120,6:190,9:270})[pieces]));
+  }
+  console.log(lang,'ticket and print link tests passed');
+}

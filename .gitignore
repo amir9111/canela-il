@@ -1,0 +1,14 @@
+# Recreated by python3 -B build.py
+dist/**/*.html
+__pycache__/
+*.py[cod]
+
+# Local deployment tools and private settings
+node_modules/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.DS_Store

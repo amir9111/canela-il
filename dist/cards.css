@@ -1,0 +1,95 @@
+/* Each swatch, paper, parcel tag and basket note uses the same palette. */
+:is(.card-themes label,.gift-paper,.box-tag,.gift-line .card-line)[data-theme]{
+  --note-ink:#663719;--note-edge:#b7874a;--note-tint:#f9e5c6;--note-base:#fffcf3;
+}
+:is(.card-themes label,.gift-paper,.box-tag,.gift-line .card-line)[data-theme="birthday"]{
+  --note-ink:#71401b;--note-edge:#c4963a;--note-tint:#ffe5a4;--note-base:#fff9df;
+}
+:is(.card-themes label,.gift-paper,.box-tag,.gift-line .card-line)[data-theme="thanks"]{
+  --note-ink:#39523a;--note-edge:#809267;--note-tint:#d9e4c3;--note-base:#f7f8e9;
+}
+:is(.card-themes label,.gift-paper,.box-tag,.gift-line .card-line)[data-theme="love"]{
+  --note-ink:#7a2e38;--note-edge:#c88e86;--note-tint:#f9c9c4;--note-base:#fff2ee;
+}
+.box-tag[data-theme],.gift-line p.card-line[data-theme]{
+  background:linear-gradient(125deg,var(--note-base),var(--note-tint));
+  color:var(--note-ink);outline-color:var(--note-edge)
+}
+.gift-line p.card-line[data-theme]{border-inline-start:3px solid var(--note-edge)}
+#card-form{
+  grid-template-columns:minmax(0,1fr);gap:12px;
+  padding:clamp(14px,4.3vw,24px);background:linear-gradient(#fff9ef,#fbefdf)
+}
+#gift-title{line-height:1.4}
+#no-card{flex:none;border-radius:50%;background:#f5e7d5;width:44px;height:44px}
+.card-themes{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  min-width:0;gap:6px;margin:0;border:0;padding:0
+}
+.card-themes label{position:relative;display:flex;min-width:0;touch-action:manipulation}
+.card-themes input{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0
+}
+.card-tile{
+  width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-height:68px;color:var(--note-ink);line-height:1.4;padding:8px 2px;
+  background:linear-gradient(0deg,var(--note-base),var(--note-tint));
+  font-size:.84rem;font-weight:700;text-align:center;overflow-wrap:anywhere;
+  border-radius:13px;border:1px solid var(--note-edge)
+}
+.card-tile svg{width:26px;height:26px;stroke-width:1.75}
+.card-themes input:checked+.card-tile{
+  border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor
+}
+.card-themes input:checked+.card-tile::after{
+  content:'';position:absolute;inset-inline-start:8px;top:6px;
+  width:4px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(42deg)
+}
+.card-themes input:focus-visible+.card-tile{outline:3px solid #08718e;outline-offset:2px}
+#card-form .gift-paper{
+  position:relative;padding:15px 7% 13px;min-width:0;outline-color:var(--note-edge);
+  background:radial-gradient(ellipse at center,var(--note-base) 45%,transparent 87%),
+    linear-gradient(135deg,var(--note-tint),var(--note-base) 48%,var(--note-tint));
+  color:var(--note-ink);box-shadow:0 3px 14px #4b260f1f,0 1px 2px #4b260f17
+}
+.card-vignette,.gift-signature{display:flex;justify-content:center;align-items:center;gap:8px}
+.card-vignette{direction:ltr}
+.card-vignette .card-branch{width:26%;max-width:68px;height:auto;stroke-width:1.12}
+.card-branch:last-child{transform:scaleX(-1)}
+.card-vignette span svg{width:34px;height:34px}
+#card-form .gift-paper :is(input,textarea){
+  min-width:0;color:var(--note-ink);border-color:var(--note-edge);
+  font-size:max(16px,1rem);line-height:1.55;padding:.45em .12em
+}
+#card-form .gift-paper ::placeholder{color:var(--note-ink)}
+#card-form .gift-paper input{font-family:var(--display);font-size:max(18px,1.12rem)}
+.gift-signature{position:relative;margin-top:.45rem}
+#card-form .gift-paper .logo{margin:0;width:min(33%,76px)}
+#wish-length{position:absolute;left:0;color:var(--note-ink);font-size:.75rem;font-variant-numeric:tabular-nums}
+#card-form #wish-help{font-size:.85rem;line-height:1.5;margin:0;text-align:center;color:#6a3921}
+#card-form .data-note{font-size:.82rem;line-height:1.52}
+.card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#card-form .card-actions .btn{flex:1 1 136px;min-height:49px;white-space:normal;padding:.65em .8em}
+#card-form .card-actions .btn:disabled{color:#65452f;background:#e5d5bf;cursor:default}
+#remove-card{min-height:44px;font-weight:700;padding-inline:.4rem;font-size:.9rem}
+@media(max-width:365px),(max-height:680px){
+ #card-form{gap:9px}
+ .card-tile{font-size:.79rem;padding:5px 1px;min-height:60px}
+ .card-themes{gap:4px}
+ .card-themes input:checked+.card-tile::after{inset-inline-start:6px}
+ #card-form .gift-paper{padding-block:13px}
+ .card-vignette span svg{width:30px;height:30px}
+}
+@media(max-width:310px){
+ .card-themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ html[data-a11y-size] .card-themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html[data-a11y-contrast] :is(#card-form,#card-form .gift-paper,.card-tile,.box-tag,.gift-line .card-line){
+  --note-ink:#000;--note-edge:#000;background:white;color:black
+}
+html[data-a11y-contrast] #card-form :is(input,textarea){color:black}
+@media(forced-colors:active){
+ .card-themes input:checked+.card-tile{outline:2px solid Highlight;outline-offset:-3px}
+}

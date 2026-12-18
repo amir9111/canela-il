@@ -1,0 +1,10 @@
+{
+  "name":"canela-il",
+  "version":"1.0.0",
+  "private":true,
+  "scripts":{
+    "build":"python3 -B build.py",
+    "test":"node tests/rates.cjs && node tests/bon.cjs && python3 -B tests/site.py && node tests/publish.mjs"
+  },
+  "devDependencies":{"wrangler":"4.176.0"}
+}

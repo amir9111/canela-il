@@ -1,0 +1,123 @@
+html:has(#canela-product[open]){overflow:hidden}
+#canela-product{
+  --cp-pad:clamp(18px,5.6vw,30px);
+  width:min(94vw,494px);max-width:none;max-height:94vh;max-height:94dvh;
+  padding:0;border:0;border-radius:27px;overflow:hidden;overscroll-behavior:contain;
+  color:var(--ink);background:var(--paper);text-align:start;font-family:var(--body);
+  box-shadow:0 30px 95px #1b070852
+}
+#canela-product[open]{display:flex;flex-direction:column}
+#canela-product::backdrop{background:#1b0c079c;backdrop-filter:blur(7px)}
+#canela-product [hidden]{display:none!important}
+#canela-product :is(button,a){display:flex;align-items:center;justify-content:center;min-height:44px;gap:7px;line-height:1.4;font-weight:700}
+#canela-product :is(button,a):focus-visible{outline:3px solid #914826;outline-offset:2px}
+#canela-product button:disabled{cursor:default;opacity:.46}
+#canela-product svg{flex:none}
+#canela-product .cp-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:8px}
+#canela-product .cp-photo{
+  isolation:isolate;position:relative;overflow:hidden;height:clamp(142px,32vh,295px);
+  height:clamp(142px,min(32dvh,65vw),295px);background:#dca578
+}
+#canela-product .cp-photo img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
+#canela-product[data-product="1"] .cp-photo img{object-position:center 32%}
+#canela-product[data-product="2"] .cp-photo img{object-position:center 67%}
+#canela-product[data-product="3"] .cp-photo img{object-position:center 54%}
+#canela-product .cp-photo::after{
+  content:"";position:absolute;inset-inline:-8%;bottom:-19px;height:34px;
+  border-radius:50%;background:var(--paper);pointer-events:none
+}
+#canela-product .cp-close,#canela-product .cp-play{
+  position:absolute;left:16px;border-radius:44px;box-shadow:0 2px 12px #1b0a0438
+}
+#canela-product .cp-close{top:15px;width:44px;color:var(--ink);background:var(--paper)}
+#canela-product .cp-play{bottom:25px;padding:0 15px;background:#281007d4;color:var(--cream);font-size:.93rem;border:1px solid #fff8ee54;backdrop-filter:blur(6px)}
+#canela-product .cp-play svg{width:18px;height:18px}
+#canela-product .cp-play:focus-visible,#canela-product .cp-add:focus-visible{outline-color:var(--accent);outline-offset:-5px}
+#canela-product .cp-copy{padding:8px var(--cp-pad) 13px}
+#canela-product #cp-name{
+  margin:0 0 9px;color:var(--ink);font:700 clamp(1.95rem,8.5vw,2.6rem)/1.22 var(--display);text-wrap:balance
+}
+#canela-product #cp-taste{color:#613723;line-height:1.62;font-size:clamp(1rem,4.45vw,1.12rem);text-wrap:pretty}
+#canela-product .cp-options{display:grid;gap:7px;margin-block:15px 12px}
+#canela-product .cp-option{
+  display:flex;align-items:center;gap:11px;padding:8px 14px;min-height:48px;
+  background:#fffcf7;border:1px solid #ac8469;border-radius:15px;line-height:1.5
+}
+#canela-product .cp-option span{min-width:0;overflow-wrap:anywhere}
+#canela-product label.cp-option{cursor:pointer;touch-action:manipulation}
+#canela-product .cp-option input{accent-color:var(--ink);margin:0;flex:none;width:19px;height:19px;cursor:pointer}
+#canela-product .cp-option:has(:checked),#canela-product .cp-option:only-child{
+  background:#ffe9ce;border-color:#8b4925;box-shadow:inset 0 0 0 1px #8b4925;font-weight:700
+}
+#canela-product bdi{white-space:nowrap;font-variant-numeric:tabular-nums}
+#canela-product .cp-option bdi{margin-right:auto;font-size:1.08rem;font-weight:700}
+#canela-product #cp-price{margin-top:8px;font-size:.92rem;color:#80533d;line-height:1.6}
+#canela-product .cp-links{display:flex;align-items:center;gap:4px clamp(16px,5vw,26px);flex-wrap:wrap;margin-top:10px}
+#canela-product .cp-links a{font-size:.94rem;gap:6px}
+#canela-product .cp-links svg{width:20px;height:20px}
+#canela-product .cp-question{color:#176047}
+#canela-product .cp-links .cp-post{color:#80543d;font-weight:400}
+#canela-product .cp-actions{
+  display:flex;flex:0 0 auto;align-items:stretch;gap:clamp(10px,3vw,15px);
+  background:#fff3e2;border-top:1px solid #ecd7bf;
+  padding:16px var(--cp-pad) calc(18px + env(safe-area-inset-bottom,0px))
+}
+#canela-product .cp-count{
+  flex:none;display:flex;align-items:center;justify-content:space-between;
+  min-height:52px;padding:0 4px;border:1px solid #d6ac87;border-radius:30px;background:#fffaf3
+}
+#canela-product .cp-count button{width:44px;border-radius:50%}
+#canela-product .cp-count button:focus-visible{outline-offset:-3px}
+#canela-product .cp-count svg{width:20px;height:20px}
+#canela-product output{width:36px;text-align:center;font:700 1.14rem/1.25 var(--body);font-variant-numeric:tabular-nums}
+#canela-product .cp-add{
+  flex:1;min-height:52px;padding:8px;border-radius:30px;background:var(--ink);color:var(--cream);
+  font-size:1.03rem;flex-wrap:wrap;row-gap:0
+}
+#canela-product .cp-add bdi{color:var(--accent)}
+#canela-product .cp-add bdi:empty,#canela-product .cp-add:disabled svg{display:none}
+html[data-a11y-size] #canela-product .cp-add svg{display:none}
+html[data-a11y-contrast] #canela-product .cp-option{border-color:currentColor}
+@media(hover:hover){
+  #canela-product .cp-add:enabled:hover,#canela-product .cp-play:hover{background:#68321e}
+  #canela-product .cp-count button:enabled:hover,#canela-product .cp-close:hover{background:#ffe4c4}
+  #canela-product .cp-links a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:560px){
+  #canela-product{
+    inset:auto 0 0;margin:0 auto;border-radius:25px 25px 0 0;width:100%;
+    max-height:96vh;max-height:calc(100dvh - max(14px,env(safe-area-inset-top,0px)))
+  }
+  #canela-product .cp-actions{padding-block:13px calc(14px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:420px){
+  #canela-product .cp-add svg{display:none}
+}
+@media(max-width:375px){
+  #canela-product{--cp-pad:15px}
+  #canela-product .cp-count{padding:0 1px}
+  #canela-product output{width:27px}
+  #canela-product .cp-links{column-gap:12px}
+  #canela-product .cp-links a{font-size:.87rem;gap:4px}
+  #canela-product .cp-add{font-size:.96rem;gap:5px;padding-inline:5px}
+  #canela-product .cp-option{gap:8px;padding-inline:10px}
+}
+@media(max-width:300px){
+  #canela-product .cp-actions{flex-wrap:wrap;justify-content:center}
+  #canela-product .cp-add{flex-basis:100%}
+}
+@media(max-height:610px){
+  #canela-product .cp-photo{height:clamp(140px,34vh,190px)}
+  #canela-product .cp-copy{padding-block:4px 7px}
+  #canela-product .cp-links{margin-top:4px}
+  #canela-product #cp-name{font-size:1.9rem;margin-bottom:5px}
+  #canela-product .cp-actions{padding-block:9px calc(9px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:no-preference){
+  #canela-product[open]{animation:cp-arrive .35s cubic-bezier(.16,.79,.21,1) both}
+  #canela-product[open] .cp-photo img{animation:cp-settle .85s cubic-bezier(.2,.65,.34,1) both}
+  #canela-product button{transition:background-color .2s,opacity .2s,transform .2s}
+  #canela-product button:enabled:active{transform:scale(.97)}
+}
+@keyframes cp-arrive{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+@keyframes cp-settle{from{transform:scale(1.055)}to{transform:none}}

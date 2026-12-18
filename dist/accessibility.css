@@ -1,0 +1,186 @@
+/* Contrast against both the photographs and the cream paper. */
+html :is(button,a,summary,input,textarea,select,[tabindex]):focus-visible,
+html .fulfil input:focus-visible+span {
+  outline:3px solid #08718e!important;
+  outline-offset:2px!important;
+  box-shadow:0 0 0 2px white,0 0 0 6px white!important;
+}
+html :is(.sheet-main,.roll-scroll):focus-visible{outline-offset:-4px!important;box-shadow:none!important}
+/* Keep pointer targets stationary between pointerdown and click, even as cards fade in. */
+html .ready .goodie.reveal:not(.in){transform:none}
+html .reveal:has(:focus-visible){opacity:1!important;transform:none!important;transition:none!important}
+html :is(button,a,summary,input,textarea,select,[tabindex]){scroll-margin-block:9px}
+html:has(.dock:not([hidden],.out-of-view)){scroll-padding-bottom:90px}
+html .skip{right:12px;max-width:calc(100% - 24px);border-radius:10px;min-height:44px;padding:8px 16px;font-weight:700;z-index:55}
+html .skip:not(:focus){top:-200px}
+html #details input:not([type=radio]),html #details textarea,html #host-form :is(input,textarea,select),
+html .fulfil span,html .box-sizes button:not([aria-pressed=true]),html .box-choices button:not(.has-piece),
+html .flavor-step button::before{border-color:#a07a61}
+html #details input::placeholder,html #details textarea::placeholder,html #host-form ::placeholder,html .gift-paper ::placeholder{color:#715140;opacity:1}
+html .gift-paper :is(input,textarea){border-bottom:1px dashed #976e54}
+html #home .film-buttons button{background-color:#230d07c9;color:white}
+html #home .film-buttons button:hover{background-color:var(--paper);color:var(--ink)}
+#a11y-entry{
+  display:inline-flex;align-items:center;justify-content:center;gap:.36em;min-height:44px;
+  color:var(--cream);border:1px solid #fff2dc8f;border-radius:30px;padding-inline:.92em;
+  direction:rtl;font-size:.95rem;line-height:1.35;font-weight:700;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#a11y-entry svg{width:1.27em;height:1.27em}
+#a11y-options{min-height:44px}
+@media(max-width:740px){
+ #a11y-entry{min-height:38px;font-size:.82rem;padding-inline:.75em}
+}
+@media(max-width:360px){
+ html[data-a11y-size] #a11y-entry{width:40px;padding:0}
+ html[data-a11y-size] #a11y-entry span{display:none}
+}
+
+/* Display preferences */
+#a11y-panel{
+  --edge:clamp(16px,5vw,28px);
+  width:min(94vw,460px);max-width:none;max-height:none;overflow:hidden;border-radius:24px;
+  text-align:start;color:var(--ink);background:var(--paper);
+}
+#a11y-panel[open]{animation:show-cart .26s ease-out}
+.a11y-surface{display:flex;flex-direction:column;max-height:93vh;max-height:93dvh}
+.a11y-heading,.a11y-actions,.a11y-option,.a11y-size{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.a11y-heading{background:var(--ink);color:var(--cream);padding:17px var(--edge)}
+#a11y-title{font-size:1.64rem;line-height:1.36}
+.a11y-close{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff24;display:grid;place-items:center}
+.a11y-settings{padding:1rem var(--edge) .6rem;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:8px}
+.a11y-settings fieldset{border:0;min-width:0;padding:0 0 1rem;margin:0}
+.a11y-settings legend{font-weight:700;margin-bottom:.6rem;padding:0}
+.a11y-size{gap:8px}
+.a11y-size label{position:relative;flex:1;min-width:0;cursor:pointer}
+.a11y-size input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.a11y-size span{min-height:46px;border:1px solid #8a6755;border-radius:12px;display:grid;place-items:center;font:700 .96rem Arial,sans-serif}
+.a11y-size input:checked+span,.a11y-done{background:var(--ink);color:var(--cream)}
+.a11y-size input:focus-visible+span{outline:3px solid #08718e;outline-offset:2px}
+.a11y-option{border-top:1px solid #e3caae;cursor:pointer;min-height:60px;padding-block:.7rem;line-height:1.5}
+.a11y-option input{accent-color:var(--ink);width:24px;height:24px;flex:none;cursor:pointer;margin:0}
+#a11y-panel p{font-size:.88rem;color:#603a2a;line-height:1.6;margin-block-end:.3rem}
+#a11y-status:empty{display:none}
+#a11y-panel a,#a11y-reset{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:700;color:#80401e;text-decoration:underline;text-underline-offset:.22em}
+.a11y-actions{padding:12px var(--edge) max(14px,env(safe-area-inset-bottom));border-top:1px solid #eed5b8;gap:18px}
+.a11y-done{flex:1;border-radius:30px;min-height:50px;font-weight:700;max-width:50%}
+@media(max-width:520px){
+ #a11y-panel{width:100%;margin:auto auto 0;border-radius:24px 24px 0 0}
+ #a11y-title{font-size:1.42rem}
+}
+@media(max-height:485px){
+ .a11y-heading,.a11y-actions{padding-block:6px}
+ #a11y-title{font-size:1.25rem}
+ .a11y-done{min-height:44px}
+}
+
+/* Only affect motion that has not been requested. Videos still have play controls. */
+html[data-a11y-motion],html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion] *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+html[data-a11y-motion] .light{display:none}
+html[data-a11y-motion] .ready .reveal{opacity:1;transform:none}
+html[data-a11y-links] a:not(.brand,.view-item){text-decoration:underline!important;text-underline-offset:.2em;text-decoration-thickness:.1em}
+html[data-a11y-links] nav a::after{display:none}
+html[data-a11y-contrast]{
+  --paper:white;--cream:white;--ink:#100700;--chocolate:#080300;--accent:#ffdd86;--line:#fff9;
+}
+html[data-a11y-contrast] :is(header,footer,.help-order,#bite,.a11y-heading){background:#0c0602;color:white}
+html[data-a11y-contrast] #home .scene:after{background:linear-gradient(270deg,#100700f5,#100700cc 45%,#10070033 75%),linear-gradient(transparent 59%,#100700e8 95%)}
+html[data-a11y-contrast] #home .film-buttons button,html[data-a11y-contrast] .hero .btn.hollow{background:black;color:white;border-color:white}
+html[data-a11y-contrast] :is(#box,#hosting,#roll-menu,.sheet,.sheet-foot,#card-dialog,.gift-paper){background:white;color:black}
+html[data-a11y-contrast] :is(#menu .goodie p,#menu .fine,.story-text p,.box-note,.box-info,.host-copy p,#details small,#note,.flavor-copy small,#cp-price,.gift-line p,#a11y-panel p,#host-form p,.roll-bar){color:black}
+html[data-a11y-contrast] :is(#details,#card-form,#host-form) :is(input,select,textarea):not([type=radio]),
+html[data-a11y-contrast] :is(.a11y-size span,.a11y-option,.box-choices button,.box-sizes button,.fulfil span,.flavor-step button::before,.goodie .add-one,.go-back){border-color:black}
+html[data-a11y-contrast] :is(.ask-channels,.ask-faq,.foot-links,.language,#nav) a{color:white}
+html[data-a11y-contrast] :is(.language,#nav) a[aria-current]{color:var(--accent);text-decoration:underline}
+html[data-a11y-contrast] .flavor-row.picked{background:#fff0bf;outline:2px solid #2a1204;outline-offset:-2px}
+html[data-a11y-contrast] .a11y-close{background:white;color:black}
+@media(max-width:740px){
+ html[data-a11y-contrast] #home .scene:after{background:linear-gradient(#100700f5,transparent 36%,transparent 56%,#100700e6 84%,#100700 100%)}
+}
+
+/* Text sizes respect the browser's default, and narrow columns reflow. */
+html[data-a11y-size="115"]{font-size:115%}
+html[data-a11y-size="130"]{font-size:130%}
+html[data-a11y-size] :is(.btn,.active-food,.add-one,#bite .bite-hint){white-space:normal}
+html[data-a11y-size] :is(.box-info,.box-sizes,.box-assist,.box-details,.foot-links,.bottom,.sheet-actions){flex-wrap:wrap}
+html[data-a11y-size] :is(#menu .goodie,.sheet-actions>*,.box-tools,.box-top,.ask-contact,.ask-faq){min-width:0}
+html[data-a11y-size] #home .buttons{flex-wrap:wrap}
+html[data-a11y-size] #home .active-food .signature{white-space:normal;line-height:1.3}
+html[data-a11y-size] #home .active-food{min-width:0}
+html[data-a11y-size] #basket .sheet-main{min-height:0}
+html[data-a11y-size] #cart-items li{overflow-wrap:anywhere}
+html[data-a11y-size] #choose-rolls{flex-wrap:wrap;gap:6px}
+html[data-a11y-size] .roll-links{gap:0 12px}
+@media(max-width:1450px) and (min-width:741px){
+ html[data-a11y-size] .bar{position:relative}
+ html[data-a11y-size] .hamburger{display:flex;width:44px;height:44px;align-items:center;justify-content:center;gap:5px;flex-direction:column}
+ html[data-a11y-size] .hamburger span{background:currentColor;width:24px;height:2px}
+ html[data-a11y-size] #nav{
+  position:absolute;top:100%;right:0;left:auto;display:none;max-height:calc(100svh - var(--bar));
+  overflow-y:auto;width:min(100%,390px);background:#251009;padding:15px 24px;border-radius:0 0 16px 16px;
+ }
+ html[data-a11y-size] .open #nav{display:block}
+ html[data-a11y-size] #nav a{display:block;border-bottom:1px solid var(--line);font-size:1rem}
+ html[data-a11y-size] #nav a:after{display:none}
+ html[data-a11y-size] header .brand{position:absolute;right:50%;transform:translateX(50%)}
+ html[data-a11y-size] header .cart-top span{display:none}
+ html[data-a11y-size] .film-buttons{gap:6px}
+ html[data-a11y-size] #home .buttons .btn{padding-inline:.6rem}
+}
+@media(min-width:741px) and (max-width:1150px){
+ html[data-a11y-size] #home .copy #headline{font-size:6.2vw}
+ html[data-a11y-size] #home .copy #headline:lang(ar){font-size:7.2vw}
+ html[data-a11y-size] #home .film-buttons button{font-size:.85rem}
+ html[data-a11y-size] #home .active-food{max-width:142px}
+ html[data-a11y-size] #box .box-choices{grid-template-columns:repeat(2,1fr)}
+ html[data-a11y-size] #box .box-choices img{max-width:78px}
+ html[data-a11y-size] #menu .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:740px){
+ html[data-a11y-size] .foot-links{justify-content:center}
+ html[data-a11y-size] #home .buttons{gap:10px}
+ html[data-a11y-size] #home .buttons .btn{flex:1 0 150px;max-width:245px}
+ html[data-a11y-size] #home .active-food .signature{font-size:.92rem}
+ html[data-a11y-size] #home h1{font-size:min(13.5vw,4.6rem)}
+ html[data-a11y-size] #home h1:lang(ar){font-size:min(16vw,5.5rem)}
+ html[data-a11y-size] #home .tagline{font-size:1rem}
+ html[data-a11y-size] #bite .bite-hint{width:max-content;max-width:86%}
+ html[data-a11y-size] .box-sizes{justify-content:center}
+ html[data-a11y-size] .box-sizes span{margin-inline-end:0}
+ html[data-a11y-size] #box .box-choices{grid-template-columns:repeat(2,1fr)}
+ html[data-a11y-size] #box .box-choices button{font-size:.95rem}
+}
+@media(max-width:520px){
+ html[data-a11y-size] #menu .grid{grid-template-columns:1fr}
+ html[data-a11y-size] #menu .title .sprig{display:none}
+ html[data-a11y-size] .box-sizes span{width:100%;text-align:center}
+ html[data-a11y-size] #host-form{grid-template-columns:1fr}
+ html[data-a11y-size] .sheet-actions .advance,html[data-a11y-size] .sheet-actions .wa-send{flex-basis:130px}
+ html[data-a11y-size] #a11y-panel .a11y-actions{gap:12px}
+ html[data-a11y-size] #basket .sheet-main{padding-inline:4vw}
+ html[data-a11y-size] #cart-items li{grid-template-columns:45px minmax(0,1fr)}
+ html[data-a11y-size] #cart-items li>div:last-child{grid-column:1/-1;justify-self:center}
+ html[data-a11y-size] #cart-items li.gift-line>div:last-child{width:100%;display:flex;align-items:center}
+}
+@media(max-height:520px){
+ html[data-a11y-size] #basket .sheet{overflow-y:auto}
+ html[data-a11y-size] #basket .sheet-main{overflow:visible}
+}
+@media(forced-colors:active){
+ html :is(button,a,summary,input,textarea,select,[tabindex]):focus-visible,
+ html .fulfil input:focus-visible+span,html .a11y-size input:focus-visible+span{outline:3px solid Highlight!important}
+ .a11y-size input:checked+span,.fulfil input:checked+span,#home .dots button[aria-pressed=true],button[aria-pressed=true]{border:3px solid Highlight}
+}
+html:has(#a11y-panel[open]){overflow:hidden}
+.paper-options{display:block}
+.paper-page .paper-top{gap:8px 12px}
+html[data-a11y-contrast] :is(.paper-page,.paper-page .paper,.paper-lead,.policy-scroll){background:#fff;color:black}
+html[data-a11y-contrast] :is(.paper-page .paper section h2,.paper a:not(.policy-wa),.flavor-preview[aria-pressed=true] strong){color:#000}
+html[data-a11y-contrast] .roll-information{color:#000}
+@media(max-width:510px){
+ .paper-top img{width:87px}
+ .paper-options #a11y-entry{font-size:.79rem}
+}
+@media print{.paper-page .skip,.paper-page #a11y-panel{display:none!important}}

@@ -1,0 +1,126 @@
+/* Use the same type on the isolated print page and in the cart. */
+@font-face{font-family:BodyHe;src:url(/fonts/NotoSansHebrew-Regular.woff);font-weight:400;font-display:swap}
+@font-face{font-family:BodyHe;src:url(/fonts/NotoSansHebrew-Bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:BodyAr;src:url(/fonts/NotoSansArabic-Regular.woff);font-weight:400;font-display:swap}
+@font-face{font-family:BodyAr;src:url(/fonts/NotoSansArabic-Bold.woff);font-weight:700;font-display:swap}
+
+.ticket-page,.ticket-page *,.receipt,.receipt *{box-sizing:border-box}
+.ticket-page,.receipt{font-family:BodyHe,BodyAr,Arial,sans-serif}
+.ticket-page:lang(ar),.receipt:lang(ar){font-family:BodyAr,BodyHe,Arial,sans-serif}
+.ticket-page{
+  margin:0;color:#fff5e5;min-height:100vh;line-height:1.6;text-align:center;
+  background:radial-gradient(ellipse at 50% 0,#73422b 0%,#4b2417 44%,#2b130d 90%);
+  padding:max(1rem,env(safe-area-inset-top)) 4% max(2rem,env(safe-area-inset-bottom))
+}
+.ticket-page [hidden]{display:none!important}
+.ticket-bar,.ticket-page main{max-width:25rem;margin-inline:auto}
+.ticket-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:.55rem 1rem;margin-block:0 1.6rem
+}
+.ticket-bar a,.ticket-bar button,.ticket-home{
+  color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  font:inherit;font-weight:700;line-height:1.48;min-height:46px;
+  text-underline-offset:.29em;touch-action:manipulation
+}
+.ticket-bar button{
+  padding:.58rem 1.3rem;border-radius:2rem;background:#ffcb97;border:1px solid #ffd9b4;
+  color:#33170f;cursor:pointer
+}
+.ticket-bar button:hover{background:#ffdbb7}
+.ticket-bar svg{width:1.3em;height:1.3em;flex:none}
+.ticket-page :focus-visible{outline:3px solid #ffefd4;outline-offset:4px}
+.ticket-note{margin:1.5rem auto .45rem;color:#f8e2ce;font-size:.91rem;text-wrap:pretty}
+.ticket-home{font-size:.96rem}
+.ticket-page main{overflow-wrap:anywhere}
+
+/* Let the slip fill the panel without the legacy preview frame. */
+#preview{padding:0;background:none;box-shadow:none;border:0;border-radius:0;margin:1.05rem 0 .85rem}
+#preview .receipt span{display:inline;font:inherit;margin:0;color:inherit;direction:inherit;text-align:inherit}
+.receipt{
+  --rc-ink:#241f1a;--rc-muted:#514a42;--rc-paper:#fffdf5;--rc-rule:#756e63;
+  display:block;position:relative;text-align:start;color:var(--rc-ink);
+  font-size:1rem;line-height:1.52;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+  background-color:var(--rc-paper);
+  background-image:radial-gradient(#7355260a .52px,transparent .92px),linear-gradient(92deg,#c2ac7e0a,transparent 15%,transparent 86%,#ceb38b14);
+  background-size:3px 5px,100% 100%;
+  padding:1.38em clamp(.8rem,5.6%,1.45rem) 1.2em;
+  box-shadow:0 2px 8px #2e160f17,0 12px 32px #29150914
+}
+.ticket-page .receipt{box-shadow:0 8px 30px #19070260,0 2px 9px #23100728}
+.receipt::before,.receipt::after{
+  content:"";position:absolute;inset-inline:0;height:4px;
+  background-size:8px 4px;background-repeat:repeat-x;pointer-events:none
+}
+.receipt::before{top:-3.8px;background-image:conic-gradient(from 135deg at 50% 0,var(--rc-paper) 90deg,transparent 90deg)}
+.receipt::after{bottom:-3.8px;background-image:conic-gradient(from 315deg at 50% 100%,var(--rc-paper) 90deg,transparent 90deg)}
+.receipt p{margin:0}
+.receipt .rc-head,.receipt .rc-foot{
+  position:static;display:block;color:inherit;background:none;
+  width:auto;padding:0;text-align:center;line-height:1.5
+}
+.rc-brand{display:block;width:7.4em;max-width:80%;height:auto;margin:0 auto .55em;filter:brightness(0)}
+.rc-title{font-size:1.2em}
+.rc-title,.rc-ref,.rc-head time{display:block}
+.rc-ref,.rc-head time,.rc-unit{direction:ltr;unicode-bidi:isolate}
+.rc-ref{
+  width:fit-content;margin:.28em auto;font:700 1.1em/1.42 ui-monospace,"Courier New",monospace;
+  letter-spacing:.08em;max-width:100%
+}
+.rc-head time{color:var(--rc-muted);font-size:.91em}
+.receipt .rc-demo,#preview .receipt .rc-demo{
+  display:table;margin:0 auto .75em;border:1.5px solid;padding:.12em .75em;font-size:.9em;font-weight:700
+}
+.rc-section,.rc-meta:not(:empty),.rc-totals,.receipt .rc-foot{
+  border-block-start:1px dashed var(--rc-rule);margin-block-start:.85em;padding-block-start:.85em
+}
+.rc-section,.rc-meta,.rc-totals{min-width:0}
+.rc-meta{font-size:.94em}
+.rc-meta p+p,.rc-foot p+p,.rc-totals .rc-row+.rc-row{margin-top:.22em}
+.rc-row{display:flex;align-items:baseline;justify-content:space-between;gap:.55em}
+.rc-row>*{min-width:0}
+.rc-row>bdi{max-width:48%;flex:none;text-align:left;font-weight:700}
+.rc-item+.rc-item{margin-top:.7em;padding-top:.7em;border-top:1px dotted #8b807654}
+.rc-item .rc-unit,.receipt .rc-sub{color:var(--rc-muted);font-size:.91em;margin-top:.2em}
+.rc-item .rc-unit{text-align:right}
+.rc-due{
+  border-block-start:3px double currentColor;padding-block-start:.54em;margin-block-start:.57em;
+  font-size:1.13em;line-height:1.48
+}
+.rc-totals .rc-row+.rc-due{margin-top:.57em}
+.rc-due bdi{font-size:1.09em}
+.receipt .rc-foot{font-size:.88em;color:var(--rc-muted);text-wrap:balance}
+@media(max-width:380px){
+  .receipt{padding-inline:.82em}
+  .rc-row{gap:.38em}
+  .rc-due{font-size:1.04em}
+}
+html[data-a11y-contrast] .receipt{--rc-ink:black;--rc-muted:black;--rc-rule:black;background:#fff;outline:1px solid black}
+html[data-a11y-contrast] .receipt :is(.rc-head,.rc-foot){background:white;color:black}
+@media(forced-colors:active){
+  .receipt{--rc-ink:CanvasText;--rc-muted:CanvasText;--rc-rule:CanvasText;background:Canvas;outline:1px solid CanvasText}
+  .receipt::before,.receipt::after{display:none}
+}
+
+/* Follow the paper size chosen in the printer dialog. */
+@page canela-slip{size:auto;margin:3mm}
+@media print{
+  .ticket-page{
+    page:canela-slip;min-height:0;margin:0;padding:0;background:white;color:black
+  }
+  .ticket-page .ticket-bar,.ticket-page .ticket-note,.ticket-page .ticket-home,
+  .ticket-page .receipt::before,.ticket-page .receipt::after{display:none!important}
+  .ticket-page main{width:100%;max-width:72mm;margin:0 auto}
+  .ticket-page .receipt{
+    --rc-ink:black;--rc-muted:black;--rc-rule:black;
+    width:100%;padding:0;margin:0;box-shadow:none;background:white;font-size:9.5pt;line-height:1.38
+  }
+  .rc-brand{width:24mm;margin-bottom:1.2mm;print-color-adjust:exact}
+  .rc-section,.rc-meta:not(:empty),.rc-totals,.receipt .rc-foot{padding-block-start:2mm;margin-block-start:2mm}
+  .rc-item+.rc-item{margin-top:1.5mm;padding-top:1.5mm;border-top:1px dotted black}
+  .rc-row{gap:1.6mm}
+  .rc-item,.rc-head,.rc-meta,.rc-totals,.rc-foot,.rc-due{break-inside:avoid}
+  .rc-head,.rc-totals{break-after:avoid}
+  .rc-foot,.rc-due{break-before:avoid}
+  .rc-row>bdi{max-width:48%}
+}
