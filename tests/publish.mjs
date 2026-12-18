@@ -1,5 +1,5 @@
 import {publish} from '../scripts/publish.mjs';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const testEnv={GITHUB_REF:'refs/heads/main',GITHUB_SHA:'a'.repeat(40),CLOUDFLARE_ACCOUNT_ID:'c'.repeat(32),CLOUDFLARE_API_TOKEN:'fake-for-test'};
 const project={name:'canela-il',subdomain:'canela-il.pages.dev',production_branch:'production'};
@@ -12,7 +12,7 @@ const mock=(config=project,stale=false)=>async (address,options)=>{
   }
   assert.equal(url.origin,'https://canela-il.pages.dev');
   assert.equal(options.headers,undefined);
-  return new Response(stale?'stale':readFileSync('dist'+url.pathname+(url.pathname.endsWith('/')?'index.html':'')));
+  return new Response(stale && url.pathname==='/release.txt'?'stale':readFileSync('dist'+url.pathname+(url.pathname.endsWith('/')?'index.html':'')));
 };
 const calls=[];
 const record=(bin,args)=>calls.push([bin,...args]);
@@ -28,4 +28,5 @@ assert.equal(calls[0][calls[0].indexOf('--branch')+1],project.production_branch)
 assert.equal(calls[0][calls[0].indexOf('--project-name')+1],'canela-il');
 assert.equal(calls[0].includes(testEnv.CLOUDFLARE_API_TOKEN),false);
 await assert.rejects(publish(testEnv,mock(project,true),record,noWait,()=>{}),/public files/);
+assert.equal(existsSync('dist/release.txt'),false);
 console.log('Deployment simulation OK. No upload performed.');
