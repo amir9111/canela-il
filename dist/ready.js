@@ -19,11 +19,20 @@
     keep();
     window.dispatchEvent(new Event('canela:match-layout'));
   }
+  function cartLabel(card){
+    const draft=drafts.get(+card.dataset.count);
+    const pieces=window.canelaCartSnapshot?.().pieces||0;
+    const add=card.querySelector('.rp-add');
+    add.classList.toggle('has-cart',pieces>0);
+    add.querySelector('.rp-add-label').textContent=draft?.id?t('עדכון בסל','تحديث السلّة'):t('הוספה לסל','أضيفوا للسلّة');
+    const detail=add.querySelector('small');
+    detail.hidden=!pieces;
+    detail.textContent=pieces?t('כבר בסל','بالسلّة')+' · '+pieces:'';
+  }
   function refresh(n,at=-1){
     const card=$('#ready-'+n),data=drafts.get(n);
     const price=CanelaPrices.options(0).find(item=>item.pieces===n);
     const text=CanelaPrices.money(price.price);
-    const label=card.querySelector('h3').textContent;
     card.querySelector('.rp-cost strong').textContent=text;
     const old=card.querySelector('del');
     old.hidden=!price.was;
@@ -44,12 +53,10 @@
     card.querySelector('.rp-gift span').textContent=data.wish||data.person?t('עריכת הברכה','تعديل المعايدة'):t('הוספת ברכה','إضافة معايدة');
     card.querySelector('.rp-reset').hidden=data.flavors.every((key,i)=>key===recipes.get(n)[i]);
     const order=card.querySelector('.rp-order');
-    order.setAttribute('aria-label',t('הזמנה בוואטסאפ','الطلب عبر واتساب')+' · '+label+' · '+text);
+    order.querySelector('bdi').textContent=text;
     window.canelaDirect(order,{counts:[],rollFlavors:[],packs:[data]});
     if(data.id&&!window.canelaPackExists(data.id))data.id='';
-    const add=card.querySelector('.rp-add');
-    add.querySelector('span').textContent=data.id?t('עדכון','تحديث'):t('לסל','للسلّة');
-    add.setAttribute('aria-label',(data.id?t('עדכון בסל','تحديث السلّة'):t('הוספה לסל','إضافة للسلّة'))+' · '+label);
+    cartLabel(card);
     card.querySelector('.rp-cancel').hidden=!data.id;
     keep();
   }
@@ -95,4 +102,46 @@
     for(const [n,d] of drafts)if(d.id===e.detail){d.id='';refresh(n);}
   });
   window.addEventListener('canela:pricechange',()=>recipes.forEach((_,n)=>refresh(n)));
+  window.addEventListener('canela:cart-update',()=>cards.forEach(cartLabel));
+})();
+
+// A compact sample. The full gallery is available via the same link without JS.
+(()=>{
+  const proof=$('.rp-proof'),toggle=$('.rp-proof-toggle'),notes=all('.rp-message');
+  if(!proof||!toggle||notes.length<2||!('IntersectionObserver' in window))return;
+  let index=0,visible=false,hover=false,playing=!reducedMotion.matches,timer;
+  function schedule(){
+    clearTimeout(timer);
+    if(!visible||!playing||hover||document.hidden||document.querySelector('dialog[open]'))return;
+    timer=setTimeout(()=>{
+      if(document.querySelector('dialog[open]'))return;
+      notes[index].hidden=true;
+      index=(index+1)%notes.length;
+      notes[index].hidden=false;
+      if(!reducedMotion.matches)notes[index].animate?.([{opacity:.3},{opacity:1}],{duration:350});
+      schedule();
+    },8000);
+  }
+  function play(on){
+    playing=on;
+    toggle.dataset.playing=String(on);
+    toggle.setAttribute('aria-label',on?toggle.dataset.pause:toggle.dataset.resume);
+    schedule();
+  }
+  new IntersectionObserver(entries=>{
+    visible=entries[entries.length-1].intersectionRatio>=.5;
+    schedule();
+  },{threshold:[0,.5]}).observe(proof);
+  toggle.onclick=()=>play(!playing);
+  const link=proof.querySelector('a');
+  link.addEventListener('focus',()=>play(false));
+  link.addEventListener('pointerenter',event=>{
+    if(event.pointerType==='mouse'){hover=true;schedule();}
+  });
+  link.addEventListener('pointerleave',()=>{hover=false;schedule();});
+  document.addEventListener('visibilitychange',schedule);
+  document.addEventListener('close',schedule,true);
+  reducedMotion.addEventListener?.('change',()=>{if(reducedMotion.matches)play(false);});
+  play(playing);
+  toggle.hidden=false;
 })();

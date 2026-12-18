@@ -16,8 +16,8 @@ def bite(t):
           </defs>
           <g fill="url(#choco)"><path/><path/><path/></g>
         </svg>
-        <img alt="" loading="lazy" draggable="false" width="441" height="882" src="/images/half-0.webp">
-        <img alt="" loading="lazy" draggable="false" width="441" height="882" src="/images/half-1.webp">
+        <img alt="" loading="lazy" decoding="async" draggable="false" width="441" height="882" data-near-src="/images/half-0.webp">
+        <img alt="" loading="lazy" decoding="async" draggable="false" width="441" height="882" data-near-src="/images/half-1.webp">
         <span class="bite-dust" aria-hidden="true"></span>
         <span class="bite-hint" aria-hidden="true">
           <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -32,7 +32,7 @@ def bite(t):
         <svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5h14l1.3 12.4a1.2 1.2 0 0 1-1.2 1.3H4.9a1.2 1.2 0 0 1-1.2-1.3L5 7.5Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4M12 12v5m-2.5-2.5h5"/></svg>
         {t('הוספת עוגייה לסל','أضف كوكي للسلّة')}
       </button>
-      <button type="button" class="bite-sound" aria-pressed="false" aria-label="{t('צליל שבירת העוגייה','صوت قرمشة الكوكي')}">
+      <button type="button" class="bite-sound" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="m16 9 5 6m-5 0 5-6"/><path d="M16 8q3 4 0 8m3-11q5 7 0 14"/></svg>
         <span>{t('הפעלת צליל','شغّلوا الصوت')}</span><span>{t('השתקת צליל','سكّروا الصوت')}</span>
       </button>

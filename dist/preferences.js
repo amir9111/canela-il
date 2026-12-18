@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const decisionKey='canela-storage-choice-v1';
+  const decisionKey='canela-storage-choice-v2';
   const optionalKeys=['canela-cart-v2','canela-access-v1','canela-repeat-1'];
   const modal=document.getElementById('storage-dialog');
   const reader=document.getElementById('policy-reader');
@@ -28,6 +28,7 @@
   function persistent(){return choice==='allow' && get(durable,decisionKey)==='allow';}
   window.canelaPrefs=Object.freeze({
     persistent,
+    measurement:()=>choice==='allow' && readDecision()==='allow',
     read(key){return get(persistent()?durable:temporary,key);},
     write(key,value){
       const ok=put(persistent()?durable:temporary,key,value);
@@ -38,10 +39,12 @@
     window.dispatchEvent(new Event('canela:storagechange'));
   }
   function choose(next){
-    const prior=choice;
+    const prior=choice || get(durable,'canela-storage-choice-v1');
     const saved=put(durable,decisionKey,next);
     put(temporary,decisionKey,saved?null:next);
     choice=next;
+    put(durable,'canela-storage-choice-v1',null);
+    put(temporary,'canela-storage-choice-v1',null);
     for(const key of optionalKeys){
       if(persistent()){
         const active=get(temporary,key);
@@ -65,6 +68,7 @@
     status.textContent=choice==='allow'
       ?t('כרגע השמירה לביקור הבא פעילה.','الحفظ للزيارة القادمة مفعّل حاليًّا.')
       :t('כרגע השמירה לביקור הבא כבויה.','الحفظ للزيارة القادمة غير مفعّل حاليًّا.');
+    modal.querySelector('.storage-about').open=false;
     modal.showModal();
     modal.scrollTop=0;
   }

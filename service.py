@@ -1,7 +1,9 @@
 """Service and feedback surfaces. Only publish verified details and consented reviews."""
 from html import escape
 
-INFO={'delivery': ('נצרת והסביבה', 'الناصرة وضواحيها')}
+INFO={'hours': ('בתיאום מראש','بتنسيق مسبق'),
+      'timing': ('לבירור בוואטסאפ','اسألونا عالواتساب'),
+      'delivery': ('נצרת והסביבה', 'الناصرة وضواحيها')}
 
 # Only anonymized image excerpts belong in the storefront. Never commit a chat export.
 # Each entry stores the crop size, accessible Arabic text and Hebrew translation.
@@ -88,11 +90,12 @@ def service(t,svg,wa,xmark,ig):
         options+=f'<option value="{kind}">{label}</option>'
     return f'''<section class="service-shelf wrap" id="availability" aria-labelledby="service-heading">
       <h2 id="service-heading" class="sr-only">{t('לפני שמזמינים','قبل ما تطلبوا')}</h2>
+      <p class="service-availability">{clock}{t('הזמנות בתיאום מראש. אפשר לכתוב לנו בוואטסאפ בכל שעה.','الطلبات بتنسيق مسبق. بتقدروا تراسلونا عالواتساب بأي وقت.')}</p>
       <div class="service-links">{buttons}</div>
     </section>
     <dialog id="timing-dialog" class="canela-service" aria-labelledby="timing-title">
       <div class="service-heading"><h2 id="timing-title">{t('בירור מול קנלה','اسألوا كانيلا')}</h2><button type="button" data-service-close aria-label="{t('סגירה','إغلاق')}">{xmark}</button></div>
-      <p>{t('בחרו מה תרצו לברר ונכין שאלה לוואטסאפ. קנלה תאשר את הפרטים בשיחה.','اختاروا شو بدّكم تعرفوا ومنجهّز سؤال لواتساب. كانيلا بتأكّد التفاصيل بالمحادثة.')}</p>
+      <p>{t('ההזמנות בתיאום מראש. אפשר לכתוב לנו בוואטסאפ בכל שעה ולברר מתי ההזמנה תהיה מוכנה וכמה יעלה המשלוח.','الطلبات بتنسيق مسبق. بتقدروا تراسلونا عالواتساب بأي وقت وتسألونا عن وقت التحضير وتكلفة التوصيل.')}</p>
       <label for="timing-topic">{t('נושא','الموضوع')}</label>
       <select id="timing-topic">{options}</select>
       <div id="timing-place">

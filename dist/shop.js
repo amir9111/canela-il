@@ -307,22 +307,29 @@ function updateListing(i) {
   action.setAttribute('aria-label',tr('הוספה לסל','إضافة للسلّة')+' · '+rowName(k)+' · '+money(prices.item(k).price));
   slots[i].replaceChildren(counts[k] ? quantity(k) : action);
 }
-function dockVisibility() {
-  const heroBottom=$('.hero').getBoundingClientRect().bottom;
-  const nearFooter=$('#hosting').getBoundingClientRect().top<innerHeight*.60;
-  const carton=$('#box').getBoundingClientRect();
-  const preset=$('.rp-choice.is-picked')?.getBoundingClientRect();
-  const inReady=preset&&preset.top<innerHeight*.96&&preset.bottom>innerHeight*.17;
-  const inBox=carton.top<innerHeight*.52 && carton.bottom>innerHeight*.74;
-  const bite=$('#bite').getBoundingClientRect();
-  const final=$('.match-result').getBoundingClientRect();
-  const inFinal=final.height>0 && final.top<innerHeight*.7 && final.bottom>innerHeight*.32;
-  dock.classList.toggle('out-of-view',heroBottom>innerHeight*.67 || nearFooter || inBox || inReady || inFinal ||
-    (bite.top<innerHeight*.62 && bite.bottom>innerHeight*.4));
+// Expose an independent draft, so previewing a quick order never mutates the basket.
+window.canelaCartSnapshot=()=>({
+  counts:counts.slice(),rollFlavors:rollFlavors.slice(),
+  packs:packs.map(p=>({...p,items:p.items.slice(),flavors:(p.flavors||[]).slice()})),
+  ...prices.totals(counts,packs)
+});
+window.canelaAddExpress=({counts:extra,rollFlavors:flavors,packs:boxes})=>{
+  if(counts[0]+extra[0]>99)return false;
+  counts[0]+=extra[0];
+  rollFlavors.push(...flavors);
+  for(const box of boxes)packs.push({...box,id:Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-')});
+  ref='';save();syncAll();return true;
+};
+function showOrderCost(link){
+  let value=link.querySelector('.wa-amount');
+  if(!value){
+    value=document.createElement('bdi');
+    value.className='wa-amount';link.append(value);
+  }
+  const {partial,amount}=tally();
+  value.textContent=partial?quote:amount;
+  value.dir=partial?'rtl':'ltr';
 }
-window.addEventListener('scroll',dockVisibility,{passive:true});
-window.addEventListener('resize',dockVisibility);
-window.addEventListener('canela:match-layout',dockVisibility);
 function updateCounters() {
   const total=sum();
   all('[data-total]').forEach(el=>el.textContent=total);
@@ -330,14 +337,18 @@ function updateCounters() {
   document.body.classList.toggle('has-items', total>0);
   const {partial,label,amount}=tally();
   const cost=$('.dock-cost');
-  cost.hidden=!total||partial;
-  cost.textContent=cost.hidden?'':amount;
+  const cart=$('#dock-cart');
+  cart.hidden=!total;
+  cost.dir=partial?'rtl':'ltr';
+  cost.textContent=partial?(tally().subtotal?tr('חלקי ','جزئي ')+amount:quote):amount;
+  cart.setAttribute('aria-label',total+' '+tr('לסל','للسلّة')+' '+cost.textContent+' · '+label);
+  dock.classList.toggle('with-cart',total>0);
   const sumLine=$('.basket-amount');
   sumLine.hidden=!total;
   sumLine.querySelector('span').textContent=label;
   sumLine.querySelector('strong').textContent=amount;
-  dock.hidden=total===0 || basket.open;
-  dockVisibility();
+  dock.hidden=basket.open;
+  window.dispatchEvent(new CustomEvent('canela:cart-update',{detail:{pieces:total}}));
 }
 function cartRow(i) {
   const {index,price}=prices.item(i);
@@ -534,6 +545,12 @@ window.canelaDirect=(anchor,data)=>{
     anchor.href=orderUrl(ticket.message(order));
   };
   refresh();
+  if(anchor.id==='repeat-direct'){
+    const {partial,subtotal}=prices.totals(data.counts,data.packs);
+    let cost=anchor.querySelector('.wa-amount');
+    if(!cost){cost=document.createElement('bdi');cost.className='wa-amount';anchor.append(cost);}
+    cost.textContent=partial?quote:money(subtotal);
+  }
   anchor.onclick=()=>{
     refresh();
     window.canelaRemember(data);
@@ -569,6 +586,7 @@ function syncQuickOrder(){
   const order=makeOrder(true);
   quickMessage=ticket.message(order);
   quickLink.href=orderUrl(quickMessage);
+  showOrderCost(quickLink);
   renderOrder($('#quick-preview'),order);
   $('#quick-copied').textContent='';
 }
@@ -577,6 +595,7 @@ function formatDraft(){
   orderMessage=ticket.message(order);
   renderOrder($('#preview'),order);
   orderLink.href=orderUrl(orderMessage);
+  showOrderCost(orderLink);
   $('#copied').textContent='';
 }
 const panels={

@@ -49,7 +49,7 @@ def box(t,svg,bag,xmark,plus,heart,chev,names,logo):
     undo=svg('<path d="M5 5v6h6M5 11a8.5 8.5 0 1 1 2 8"/>')
     sizes=''.join(f'<button type="button" data-size="{n}" aria-pressed="{str(n==4).lower()}">{n}</button>' for n in (4,6,9))
     pastries=''.join(f"""<button type="button" data-pastry="{i}" aria-label="{t('הוספת','إضافة')} {names[i]}">
-      <img src="/images/cut-{i}.webp" width="110" height="110" alt="" loading="lazy"><span>{small[i]}</span><i>{plus}</i><b hidden></b>
+      <img {'data-near-src' if i else 'src'}="/images/cut-{i}.webp" width="110" height="110" alt="" loading="lazy" decoding="async"><span>{small[i]}</span><i>{plus}</i><b hidden></b>
     </button>""" for i in range(4))
     return f'''
  <section id="box" aria-labelledby="box-title">

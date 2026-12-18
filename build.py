@@ -4,6 +4,7 @@ from hero import promo
 from ready import ready
 from reorder import reorder
 from service import service, cart_extra
+from express import express
 from ticket import print_page, ticket_catalog
 from routes import HEBREW, ARABIC, write_page
 from html import escape
@@ -76,8 +77,8 @@ for lang in ('he','ar'):
     teasers=[t('בצק רך, קינמון ו־'+flavor_count+' לבחירה.','عجينة طريّة وقرفة بـ'+flavor_count+'.'),t('עוגיית ענק במילוי עשיר.','كوكيز كبيرة بحشوة غنيّة.'),t('סוכר, קינמון ושוקולד לטבילה.','سكّر وقرفة وشوكولاتة للتغميس.'),t('עם ביצה קשה, חמוצים ורוטב הבית.','مع بيضة مسلوقة ومخلّلات وصوص البيت.')]
     for i,(key,name,desc,label,post) in enumerate(zip(ids,names,descs,labels,posts)):
         images+=f'''<picture data-key="{key}" class="frame{' shown' if not i else ''}" aria-hidden="true">
-          <source media="(max-width: 740px)" srcset="/images/{key}-tall.webp">
-          <img alt="" width="1774" height="887" src="/images/{key}-wide.webp" fetchpriority="{'low' if i else 'high'}"></picture>'''
+          <source media="(max-width: 740px)" {'data-frame-srcset' if i else 'srcset'}="/images/{key}-tall.webp">
+          <img alt="" width="1774" height="887" {'data-frame-src' if i else 'src'}="/images/{key}-wide.webp" fetchpriority="{'low' if i else 'high'}"></picture>'''
         dots+=f'<button type="button" data-label="{label}" aria-label="{name}" aria-pressed="{str(i==0).lower()}"><img src="/images/pick-{i}.webp" width="54" height="54" alt=""><svg aria-hidden="true" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" pathLength="100"/></svg></button>'
         anchor=' id="flavors"' if i==0 else ''
         action=f'<button class="add-one" data-add="{i}" aria-label="{add} · {name}">{plus}{add}</button>'
@@ -85,7 +86,7 @@ for lang in ('he','ar'):
             action=f'<button type="button" class="add-one" data-detail="0" aria-haspopup="dialog"><span>{t("לבחירת טעמים","اختيار النكهات")}</span>{chev}</button>'
         gallery+=f'''<article{anchor} class="goodie reveal" data-post="{insta}p/{post}/" style="--i:{i}">
            <button class="view-item" type="button" data-detail="{i}" aria-haspopup="dialog" aria-label="{t('פרטים ובחירת כמות','تفاصيل واختيار الكمّية')} · {name}">
-             <span class="photo"><img loading="lazy" width="621" height="621" src="/images/item-{i}.webp" alt=""><span class="post-icon">{zoom}</span></span>
+             <span class="photo"><img loading="lazy" width="621" height="621" {'data-near-src' if i else 'src'}="/images/item-{i}.webp" alt=""><span class="post-icon">{zoom}</span></span>
            </button>
            <h3><button type="button" data-detail="{i}" aria-haspopup="dialog">{name}</button></h3>
            <p data-long="{desc}">{teasers[i]}</p>
@@ -132,7 +133,7 @@ for lang in ('he','ar'):
   <link rel="stylesheet" href="/policies.css?v=9">
   <link rel="stylesheet" href="/accessibility.css?v=9">
   <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
-  <link rel="stylesheet" href="/preferences.css?v=9">
+  <link rel="stylesheet" href="/preferences.css?v=10">
   <link rel="stylesheet" href="/showcase.css?v=13">
   <link rel="stylesheet" href="/finale.css?v=13">
   <link rel="stylesheet" href="/quick.css?v=13">
@@ -141,24 +142,27 @@ for lang in ('he','ar'):
   <link rel="stylesheet" href="/box-prices.css?v=14">
   <link rel="stylesheet" href="/ticket.css?v=15">
   <link rel="stylesheet" href="/checkout-ticket.css?v=15">
-  <link rel="stylesheet" href="/ready.css?v=16">
+  <link rel="stylesheet" href="/ready.css?v=17">
   <link rel="stylesheet" href="/reorder.css?v=16">
   <link rel="stylesheet" href="/cards.css?v=16">
-  <link rel="stylesheet" href="/service.css?v=18">
+  <link rel="stylesheet" href="/service.css?v=19">
   <link rel="stylesheet" href="/promo.css?v=16">
+  <link rel="stylesheet" href="/express.css?v=1">
   {ticket_catalog(t,names,site)}
-  <script src="/preferences.js?v=16" defer></script>
+  <script src="/preferences.js?v=17" defer></script>
   <script src="/accessibility.js?v=13" defer></script>
   <script src="/main.js?v=16" defer></script>
   <script src="/prices.js?v=15" defer></script>
   <script src="/tastes.js?v=14" defer></script>
   <script src="/ticket.js?v=16" defer></script>
-  <script src="/shop.js?v=16" defer></script>
+  <script src="/shop.js?v=17" defer></script>
   <script src="/promo.js?v=16" defer></script>
   <script src="/reorder.js?v=16" defer></script>
-  <script src="/ready.js?v=16" defer></script>
-  <script src="/service.js?v=18" defer></script>
-  <script src="/showcase.js?v=12" defer></script>
+  <script src="/ready.js?v=17" defer></script>
+  <script src="/express.js?v=1" defer></script>
+  <script src="/funnel.js?v=1" defer></script>
+  <script src="/service.js?v=19" defer></script>
+  <script src="/showcase.js?v=13" defer></script>
   <script src="/box-scene.js" defer></script>
   <script src="/quiz.js?v=14" defer></script>
   <script src="/bite.js?v=7" defer></script>
@@ -250,9 +254,7 @@ for lang in ('he','ar'):
  {hosting(t,svg,wa,chev,xmark)}
 {contact(t,svg,wa,ig,pin)}
 </main>
-<div class="dock" hidden>
-  <button data-opencart aria-haspopup="dialog">{bag}<span>{cart_open}</span><bdi class="dock-cost" hidden></bdi><b data-total>0</b></button>
-</div>
+{express(t,svg,bag,wa,arrow,xmark,plus,minus)}
 <div class="sr-only" id="notice" role="status" aria-live="polite"></div>
 {taste_modal(t,names[0],insta+'p/'+posts[0]+'/',plus,minus,xmark,wa,ig,play,out,zoom,chev)}
 <dialog id="basket" aria-labelledby="basket-title">

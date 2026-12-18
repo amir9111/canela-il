@@ -1,0 +1,8 @@
+{
+  "name": "canela-il",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-01-15",
+  "analytics_engine_datasets": [
+    { "binding": "FUNNEL", "dataset": "canela_funnel" }
+  ]
+}

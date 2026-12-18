@@ -1,5 +1,6 @@
 """Check the generated Pages tree before giving Wrangler access to it."""
 from html.parser import HTMLParser
+import json
 import re
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote
@@ -29,7 +30,7 @@ class Page(HTMLParser):
             self.policies.add(attrs['data-info'])
         if 'wa-send' in attrs.get('class', '').split():
             self.order = attrs.get('href')
-        for key in ('href','src','poster'):
+        for key in ('href','src','poster','data-near-src','data-frame-src','data-frame-srcset'):
             if attrs.get(key):
                 self.refs.append(attrs[key])
         self.targets.update(attrs.get('aria-labelledby', '').split())
@@ -40,10 +41,14 @@ def validate():
     assert not any(p.is_symlink() for p in all_files), "Unexpected file link"
     files = [p for p in all_files if p.is_file()]
     assert 0 < len(files) <= 20_000
+    routes = root / '_routes.json'
+    assert json.loads(routes.read_text(encoding='utf-8')) == {
+        'version': 1, 'include': ['/funnel'], 'exclude': []
+    }, "Only measurement requests may invoke a Pages Function"
     pages = {}
     for p in files:
         assert 0 < p.stat().st_size <= 25 * 1024 * 1024, p
-        assert p.name not in ('_worker.js', '_routes.json'), p
+        assert '_worker.js' not in p.parts and (p.name != '_routes.json' or p == routes), p
         assert not any(part.startswith('.') for part in p.parts), p
         if p.suffix != '.html':
             continue
@@ -63,6 +68,10 @@ def validate():
         assert {'ready-4','ready-6','ready-9','reorder','cart-cookie','menu'} <= landing.ids
         assert {'story', 'reviews', 'notes-track', 'feedback', 'timing-area'} <= landing.ids
         html = landing.path.read_text(encoding='utf-8')
+        assert {'express', 'express-open', 'dock-cart', 'ex-next', 'express-send', 'ex-save', 'ex-fill', 'ex-edit'} <= landing.ids
+        assert re.findall('data-ex-step="([1-3])"', html) == ['1','2','3']
+        assert html.count('data-ex-key=') == 10 and html.count('data-ex-size=') == 4
+        assert ('בתיאום מראש' if prefix == 'he' else 'بتنسيق مسبق') in html
         area = 'נצרת והסביבה' if prefix == 'he' else 'الناصرة وضواحيها'
         assert area in html.split('class="origin">', 1)[1].split('</p>', 1)[0]
         reviews = html.split('id="reviews"', 1)[1].split('</section>', 1)[0]

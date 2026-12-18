@@ -7,6 +7,8 @@
 #cart-cookie button{margin-inline-start:auto;background:var(--ink);color:white;font-size:.97rem;border-radius:2rem;padding:.5rem .76rem;white-space:nowrap;gap:.22rem}
 #cart-cookie .icon{width:18px}
 .cart-check{width:100%;margin:.25rem auto 0;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;color:#753c1e}
+.service-availability{display:flex;align-items:center;gap:.55rem;justify-content:center;color:#63361f;font-weight:700;margin:0 auto .75rem;line-height:1.6}
+.service-availability svg{width:1.3rem;height:1.3rem;flex-shrink:0}
 .service-shelf{max-width:970px;margin-inline:auto}
 .service-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.46rem;border-block:1px solid #c48b644f;padding:1rem 0}
 .service-links button{display:flex;justify-content:center;text-align:start;gap:1rem;align-items:center;padding:.23rem .54rem;line-height:1.5}

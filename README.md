@@ -37,3 +37,24 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 5. אם נדרש שחזור, אפשר להחזיר את השינוי ב־GitHub ולשמור ב־`main`. כך תתפרסם מחדש הגרסה המתוקנת.
 
 [תיעוד Cloudflare לפרסום ישיר מ־GitHub Actions](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/) · [ניהול שימוש ב־GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+
+## הזמנה מהירה ומדידה
+
+הכפתור הצף פותח הזמנת סינמון בשלושה שלבים. המחירים בסיכום, בסל ובהודעת הוואטסאפ מחושבים מאותו מחירון. סכום חלקי מוצג כל עוד יש מארז הדורש תמחור. את המידע על זמינות ומשלוחים אפשר לערוך ב־`service.py`, ב־`contact.py` וב־`express.py`.
+
+לאחר הסכמה בלבד, דף הבית שולח ל־`/funnel` את שפת הדף ואת סוג הפעולה. זהו הנתיב היחיד המפעיל פונקציית Pages. בקשת GET ללא פרמטרים בכתובת הייצור מחזירה 204 כשקישור המדידה זמין ואינה סופרת פעולה. כל פעולה נספרת פעם אחת לכל טעינת דף. נספר רק המעבר הראשון להזמנה בוואטסאפ. אי אפשר להסיק מכך אם לקוח שלח הודעה, שילם או קיבל אישור.
+
+בחשבון Cloudflare של בעל האתר אפשר לסכם שבוע של נתונים ב־Analytics Engine באמצעות השאילתה הבאה.
+
+```sql
+SELECT blob1 AS event_name, blob2 AS lang, SUM(_sample_interval) AS hits
+FROM canela_funnel
+WHERE timestamp >= NOW() - INTERVAL '7' DAY
+GROUP BY blob1, blob2
+ORDER BY hits DESC
+```
+
+- `view`, `menu`, `reviews` מונים צפייה בדף ואינטראקציות עם התפריט וההמלצות.
+- `cart_add` ו־`cart_open` מונים הוספה לסל ופתיחת סל עם מוצרים.
+- `express_1`, `express_2`, `express_3` מונים כניסות לבחירת כמות, לטעמים ולסיכום בהתאמה.
+- `wa_express`, `wa_ready`, `wa_cart`, `wa_checkout`, `wa_repeat` מונים מעברים להזמנה בוואטסאפ מהמסלול המהיר, ממארז מוכן, מהסל, מסיכום עם פרטים ומהזמנה חוזרת בהתאמה.

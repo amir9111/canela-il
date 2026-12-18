@@ -1,4 +1,30 @@
+from html import escape
+from service import REVIEWS
 from tastes import FLAVORS
+
+def preview(t,svg):
+    # The three short messages stay readable in the compact pack layout.
+    pause=svg('<path d="M8 6v12M16 6v12" stroke-width="3"/>')
+    play=svg('<path d="M7 4v16l12-8Z" fill="currentColor"/>')
+    arrow=svg('<path d="M21 12H3M10 5l-7 7 7 7"/>')
+    notes=''
+    for i in (3,7,5):
+        width,height,original,translation=REVIEWS[i-1]
+        caption=t(f'<span class="rp-translation" lang="he">{escape(translation)}</span>','')
+        notes+=f'''<span class="rp-message"{' hidden' if notes else ''}>
+            <img lang="ar" dir="rtl" loading="lazy" decoding="async" fetchpriority="low"
+              width="{width}" height="{height}" src="/images/reviews/note-{i}.webp" alt="{escape(original)}">
+            {caption}
+          </span>'''
+    return f'''<div class="rp-proof">
+      <a href="#reviews" class="rp-proof-link">
+        <span class="rp-proof-title">{t('לכל המלצות הלקוחות','كلّ آراء زبائننا')}{arrow}</span>
+        <span class="rp-messages" id="rp-messages" aria-live="off">{notes}</span>
+      </a>
+      <button type="button" hidden class="rp-proof-toggle" aria-controls="rp-messages"
+              data-pause="{t('השהיית ההמלצות','إيقاف تبديل الآراء مؤقتًا')}"
+              data-resume="{t('הפעלת ההמלצות','تشغيل تبديل الآراء')}">{pause}{play}</button>
+    </div>'''
 
 def ready(t,svg,wa,bag,present,sprig):
     variants=[
@@ -29,18 +55,25 @@ def ready(t,svg,wa,bag,present,sprig):
             <button class="rp-reset" type="button" hidden>{t('איפוס טעמים','إرجاع النكهات')}</button>
           </div>
           <div class="rp-actions">
-            <a class="rp-order" rel="noreferrer" aria-describedby="rp-hint">{wa}<span>{t('להזמנה בוואטסאפ','اطلبوا عبر واتساب')}</span></a>
-            <button type="button" class="rp-add" aria-haspopup="dialog">{bag}<span>{t('לסל','للسلّة')}</span></button>
+            <a class="rp-order" rel="noreferrer" aria-describedby="rp-name-{n} rp-hint">{wa}
+              <span>{t('להזמנה בוואטסאפ','اطلبوا عبر واتساب')}
+                <small>{t('המארז בלבד','البوكس فقط')} · <bdi dir="ltr"></bdi></small>
+              </span>
+            </a>
+            <button type="button" class="rp-add" aria-haspopup="dialog" aria-describedby="rp-name-{n}">{bag}
+              <span><span class="rp-add-label">{t('הוספה לסל','أضيفوا للسلّة')}</span><small hidden></small></span>
+            </button>
           </div>
           <button class="rp-cancel" type="button" hidden>{t('ביטול עריכה','إلغاء التعديل')}</button>
         </article>'''
     return f'''<section id="ready" aria-labelledby="rp-title">
       <div class="wrap rp-wrap">
         <div class="rp-title">{sprig}<h2 id="rp-title">{t('מארזי הסינמון','بوكسات السينامون')}</h2>{sprig}</div>
-        <p class="rp-intro">{t('בחרו מארז מוכן. רוצים טעם אחר? לחצו על המאפה להחלפה.','اختاروا بوكس جاهز. بدّكم نكهة ثانية؟ اضغطوا على القطعة وبدّلوها.')}</p>
+        <p class="rp-intro">{t('לחצו על מאפה להחלפת הטעם','اضغطوا على القطعة لتبدّلوا النكهة')}</p>
         <div class="rp-tabs" role="group" aria-label="{t('גודל המארז','حجم البوكس')}">{tabs}</div>
         <div class="rp-showcase">{cards}</div>
-        <p id="rp-hint">{t('הזמנה ישירה כוללת רק את המארז שבחרתם. למוצרים נוספים הוסיפו לסל. המחיר לפני דמי משלוח. התמונות להמחשה בלבד.','الطلب المباشر بيشمل البوكس المختار فقط. لطلب أصناف إضافية، أضيفوه للسلّة. السعر قبل رسوم التوصيل. الصور للتوضيح فقط.')}</p>
-        <div class="rp-links"><a href="#challenge">{t('מתלבטים? לאתגר הטעמים','محتارين؟ جرّبوا تحدّي النكهات')}</a><a href="#box">{t('למארז בהרכבה אישית','ركّبوا بوكس خاص')}</a><a href="#reviews">{t('לקוחות מספרים','آراء زبائننا')}</a></div>
+        <p id="rp-hint">{t('להזמנה עם מוצרים נוספים, הוסיפו לסל. המחיר לפני משלוח. התמונות להמחשה בלבד.','لطلب أصناف إضافية، أضيفوا البوكس للسلّة. السعر قبل التوصيل. الصور للتوضيح فقط.')}</p>
+        {preview(t,svg)}
+        <div class="rp-links"><a href="#challenge">{t('מתלבטים? לאתגר הטעמים','محتارين؟ جرّبوا تحدّي النكهات')}</a><a href="#box">{t('למארז בהרכבה אישית','ركّبوا بوكس خاص')}</a></div>
       </div>
     </section>'''

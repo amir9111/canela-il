@@ -4,6 +4,37 @@
   const mobile=matchMedia('(max-width:740px)');
   const dataSaver=!!navigator.connection?.saveData;
   const phoneFilms=['cinnamon','cookie','churros','oven'];
+  // A mobile browser's native lazy-load margin can include several sections.
+  // Start those downloads just before the visitor reaches the actual section.
+  function loadPhotos(section){
+    for(const image of section.querySelectorAll('img[data-near-src]')){
+      if(!image.hasAttribute('src'))image.src=image.dataset.nearSrc;
+      delete image.dataset.nearSrc;
+    }
+  }
+  const photoSections=new Set(all('img[data-near-src]').map(img=>img.closest('section')||img.parentElement));
+  if('IntersectionObserver' in window){
+    const near=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        near.unobserve(entry.target);
+        loadPhotos(entry.target);
+      }
+    },{rootMargin:'560px 0px'});
+    for(const section of photoSections)near.observe(section);
+  }else photoSections.forEach(loadPhotos);
+
+  function loadFrame(index){
+    const image=slides[index].querySelector('img[data-frame-src]');
+    if(!image)return;
+    const source=slides[index].querySelector('source[data-frame-srcset]');
+    if(source){
+      source.srcset=source.dataset.frameSrcset;
+      delete source.dataset.frameSrcset;
+    }
+    image.src=image.dataset.frameSrc;
+    delete image.dataset.frameSrc;
+  }
   // Source hints must match the actual device capabilities. Don't assume
   // a single AVC level for the mobile, desktop and vertical encodes.
   function attach(video,file){
@@ -16,7 +47,11 @@
     delete video.dataset.mediaError;
     const light=mobile.matches&&phoneFilms.includes(file);
     const urls=[(light?'phone/':'')+file+'.mp4',file+'.webm'];
-    if(!video.canPlayType('video/mp4'))urls.reverse();
+    // The VP9 reel has the same 22s edit at 576px, with 43% fewer bytes.
+    // Keep H.264 first on iOS and retain both sources on all phones.
+    const preferWebm=mobile.matches && /Android/i.test(navigator.userAgent) &&
+      video.canPlayType('video/webm; codecs="vp9"')==='probably';
+    if(preferWebm||!video.canPlayType('video/mp4'))urls.reverse();
     if(light)urls.push(file+'.mp4');
     video.replaceChildren(...urls.map((url,i)=>{
       const src=document.createElement('source');
@@ -45,8 +80,7 @@
     screen.append(player);
     return player;
   });
-  // The mobile edit is a single seamless file. Each chapter begins with
-  // a keyframe, so an explicit thumbnail selection can seek on the same player.
+  // Both mobile encodes have the same chapter times. Seek on the inline player.
   const chapters=[0,6,12,18,22];
   const total=i=>mobile.matches?(chapters[i+1]-chapters[i])*1000:films[i]?6500:5300;
   let enabled=!reducedMotion.matches, useVideo=!dataSaver;
@@ -78,6 +112,7 @@
     if(!running)ring.pause();
   }
   function uncover(){
+    loadFrame(position);
     for(const video of [reel,...players])video.classList.remove('on-air');
   }
   function clearTimers(){
@@ -129,11 +164,11 @@
     active=reel;
     if(!reel.querySelector('source')||reel.error||reel.dataset.mediaError){
       reel.preload='auto';
+      // Keep the initial poster when resuming; the reel already holds a frame.
+      reel.poster='/images/'+slides[position].dataset.key+'-tall.webp';
       attach(reel,'tray');
       pendingSeek=chapters[position];
     }
-    // A visible inline video with a matching poster can start on mobile WebKit.
-    reel.poster='/images/'+slides[position].dataset.key+'-tall.webp';
     reel.classList.add('on-air');
     seek();
     play(reel);
@@ -195,6 +230,8 @@
     clearTimeout(timer);
     if(!running)return;
     if(mobile.matches&&willing()){startReel();return;}
+    // Only the still gallery needs the next full-size photo in advance.
+    if(!willing()&&!dataSaver)loadFrame((position+1)%slides.length);
     const ms=time(),end=total(position);
     if(ms>=end-4){show(position+1);return;}
     if(willing())switchShot();
@@ -246,6 +283,7 @@
   });
   window.addEventListener('pastry',()=>{
     if(!following){
+      loadFrame(position);
       elapsed=0;started=performance.now();
       if(mobile.matches)pendingSeek=chapters[position];
       if(!running)uncover();
