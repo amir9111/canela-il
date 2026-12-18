@@ -144,7 +144,7 @@ for lang in ('he','ar'):
   <link rel="stylesheet" href="/ready.css?v=16">
   <link rel="stylesheet" href="/reorder.css?v=16">
   <link rel="stylesheet" href="/cards.css?v=16">
-  <link rel="stylesheet" href="/service.css?v=17">
+  <link rel="stylesheet" href="/service.css?v=18">
   <link rel="stylesheet" href="/promo.css?v=16">
   {ticket_catalog(t,names,site)}
   <script src="/preferences.js?v=16" defer></script>
@@ -157,7 +157,7 @@ for lang in ('he','ar'):
   <script src="/promo.js?v=16" defer></script>
   <script src="/reorder.js?v=16" defer></script>
   <script src="/ready.js?v=16" defer></script>
-  <script src="/service.js?v=17" defer></script>
+  <script src="/service.js?v=18" defer></script>
   <script src="/showcase.js?v=12" defer></script>
   <script src="/box-scene.js" defer></script>
   <script src="/quiz.js?v=14" defer></script>

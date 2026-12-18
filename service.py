@@ -3,40 +3,69 @@ from html import escape
 
 INFO={'delivery': ('נצרת והסביבה', 'الناصرة وضواحيها')}
 
-# Approved anonymous excerpts in the original spelling, with a Hebrew translation.
-# Keep private chat screenshots and customer details out of the public repository.
+# Only anonymized image excerpts belong in the storefront. Never commit a chat export.
+# Each entry stores the crop size, accessible Arabic text and Hebrew translation.
 REVIEWS=(
-    ('بس دقنا بالسياره مقدرناش نقاوم', 'כבר טעמנו באוטו, לא יכולנו להתאפק.'),
-    ('بجنن البوكس بشهي', 'המארז משגע, ממש עושה חשק!'),
-    ('السينامون كتير كانو زاكيات شغل مرتب كتير كتير', 'הסינמונים היו ממש טעימים. איזו עבודה מוקפדת!'),
-    ('الطعمه دمار بتشهي', 'הטעם הורס, עושה חשק לעוד!'),
-    ('في عندك بعد ؟', 'יש לך עוד?'),
-    ('يعطيكي العافية بجننو يسلم ايديكي', 'כל הכבוד לך, הם מדהימים! תודה על ההשקעה.'),
+    (715,352,'اسمعيييي عنجد اشي فاااخر من الااخر الطعمه دمار بتشهي اصلي عل الااخر سلم ايديييكي والله يبارك',
+     'תקשיבי, באמת משהו ברמה אחרת! הטעם משגע, עושה חשק לעוד. כל הכבוד לך, תבורכי!'),
+    (832,308,'عقلبك يسلموا كتير، السينامون كتير كانو زاكيات شغل مرتب كتير كتير يعطيكو الف عافيه',
+     'תודה רבה! הסינמונים היו ממש טעימים, העבודה ממש ממש מוקפדת. כל הכבוד לכם!'),
+    (732,146,'بجنن البوكس بشهي يسلم ايديكوو',
+     'המארז משגע, ממש עושה חשק! כל הכבוד לכם.'),
+    (638,197,'حبيبتي بجننو سلم ايديكي احنا والله كان عنا اكم شغله نخلصها بعدنا مش ماكلينهن بس دقنا بالسياره مقدرناش نقاوم وللامانه بشهوووووو',
+     'הם מדהימים, כל הכבוד לך! עוד היו לנו כמה סידורים, אז עוד לא ישבנו לאכול, אבל כבר טעמנו באוטו. לא יכולנו להתאפק. הם פשוט עושים חשק!'),
+    (1236,420,'هلا يعطيكي العافية بجننو يسلم ايديكي',
+     'היי, כל הכבוד לך! הם מדהימים, תודה על ההשקעה.'),
+    (410,188,'في عندك بعد ؟ صاحبتي بدها توصيكي',
+     'יש לך עוד? חברה שלי רוצה להזמין ממך.'),
+    (638,152,'سلم ايديكي كتير كتير زاكيات يعطيكي الف عافيه يارب',
+     'כל הכבוד לך, ממש ממש טעים! תבורכי.'),
 )
 
 def customer_notes(t,svg,wa):
     arrow=svg('<path d="M21 12H3M10 5l-7 7 7 7"/>')
-    heart=svg('<path d="M12 21C9 18 1.5 13 2 7.5 2.4 2.8 9 2.2 12 8c2.2-6 9-5.6 10-.7C23 13 15 18 12 21Z"/>')
+    pause=svg('<path d="M8 6v12M16 6v12" stroke-width="3"/>')
+    play=svg('<path d="M7 4v16l12-8Z" fill="currentColor"/>')
+    zoom=svg('<path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/>')
+    close=svg('<path d="m6 6 12 12M6 18 18 6"/>')
     cards=''
-    for original,translation in REVIEWS:
-        original=escape(original)
-        caption=t(f'<figcaption lang="ar" dir="rtl">{original}</figcaption>','')
+    for i,(width,height,original,translation) in enumerate(REVIEWS,1):
+        caption=t(f'<figcaption lang="he">{escape(translation)}</figcaption>','')
         cards+=f'''<figure class="customer-note">
-          <div class="note-marks" aria-hidden="true"><span>“</span>{heart}</div>
-          <blockquote>{t(escape(translation),original)}</blockquote>{caption}
+          <div class="note-photo">
+            <img lang="ar" dir="rtl" loading="lazy" decoding="async" width="{width}" height="{height}"
+                 src="/images/reviews/note-{i}.webp" alt="{escape(original)}">
+          </div>{caption}
         </figure>'''
     return f'''<section id="reviews" class="customer-notes wrap" aria-labelledby="reviews-title">
-      <div class="kicker">{wa}{t('מתוך הודעות הוואטסאפ שלכם','من رسايلكم عالواتساب')}</div>
-      <h2 id="reviews-title">{t('אחרי הביס הראשון','بعد أوّل لقمة')}</h2>
-      {t('<p class="notes-language">קטעים מההודעות בערבית עם תרגום לעברית</p>','')}
-      <div class="notes-track" id="notes-track" tabindex="0" role="group" aria-label="{t('חוות דעת של לקוחות','آراء زبائننا')}">{cards}</div>
-      <div class="notes-controls" hidden>
-        <button type="button" data-notes-prev aria-controls="notes-track" aria-label="{t('להודעה הקודמת','للرسالة السابقة')}">{arrow}</button>
-        <span role="status" aria-atomic="true" dir="ltr"></span>
-        <button type="button" data-notes-next aria-controls="notes-track" aria-label="{t('להודעה הבאה','للرسالة التالية')}">{arrow}</button>
+      <div class="notes-intro">
+        <div class="kicker">{wa}{t('מתוך הודעות הוואטסאפ שלכם','من رسايلكم عالواتساب')}</div>
+        <h2 id="reviews-title">{t('אחרי הביס הראשון','بعد أوّل لقمة')}</h2>
+        {t('<p class="notes-language">ההודעות המקוריות בערבית עם תרגום לעברית</p>','')}
+      </div>
+      <div class="notes-gallery">
+        <div class="notes-tools" hidden>
+          <button type="button" data-notes-play aria-controls="notes-track"
+                  data-pause="{t('השהיית התמונות','إيقاف تبديل الصور مؤقتًا')}" data-start="{t('הפעלת התמונות','تشغيل تبديل الصور')}">{pause}{play}</button>
+          <div class="notes-progress" aria-hidden="true">{'<i></i>' * len(REVIEWS)}</div>
+          <button type="button" data-notes-zoom aria-haspopup="dialog" aria-controls="note-viewer" aria-label="{t('הגדלת ההמלצה','تكبير الرسالة')}">{zoom}</button>
+        </div>
+        <div class="notes-track" id="notes-track" tabindex="0" role="group" aria-label="{t('תמונות של המלצות לקוחות','صور آراء زبائننا')}">{cards}</div>
+        <div class="notes-controls" hidden>
+          <button type="button" data-notes-prev aria-controls="notes-track" aria-label="{t('להודעה הקודמת','للرسالة السابقة')}">{arrow}</button>
+          <span dir="ltr" aria-live="off" aria-atomic="true"></span>
+          <button type="button" data-notes-next aria-controls="notes-track" aria-label="{t('להודעה הבאה','للرسالة التالية')}">{arrow}</button>
+        </div>
       </div>
       <a class="notes-choose" href="#ready">{t('לבחירת מארז סינמון','اختاروا بوكس السينامون')}{arrow}</a>
-    </section>'''
+    </section>
+    <dialog id="note-viewer" class="canela-service" aria-labelledby="note-title">
+      <div class="service-heading">
+        <h2 id="note-title">{t('הודעה מלקוח','رسالة من زبائننا')}</h2>
+        <button type="button" data-notes-close aria-label="{t('סגירה','إغلاق')}">{close}</button>
+      </div>
+      <div class="note-full"></div>
+    </dialog>'''
 
 def cart_extra(t,plus):
     return f'''<div id="cart-cookie" hidden>

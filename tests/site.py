@@ -56,6 +56,7 @@ def validate():
         pages[p] = page
 
     originals = []
+    photo_dir = root / "images/reviews"
     for prefix in ('', 'ar', 'he'):
         landing = pages[root / prefix / 'index.html']
         assert landing.order == 'https://wa.me/972545222945', landing.path
@@ -65,20 +66,34 @@ def validate():
         area = 'נצרת והסביבה' if prefix == 'he' else 'الناصرة وضواحيها'
         assert area in html.split('class="origin">', 1)[1].split('</p>', 1)[0]
         reviews = html.split('id="reviews"', 1)[1].split('</section>', 1)[0]
-        assert '<img' not in reviews and 'href="#ready"' in reviews
-        quotes = re.findall(r'<blockquote>([^<]+)</blockquote>', reviews)
-        captions = re.findall(r'<figcaption lang="ar" dir="rtl">([^<]+)</figcaption>', reviews)
-        assert quotes and len(quotes) == len(set(quotes))
-        assert not any(re.search(r'(?:\d[\s()+.-]*){7}|@|https?://', text) for text in quotes + captions)
+        assert 'href="#ready"' in reviews and 'data-notes-play' in reviews
+        assert 'note-viewer' in landing.ids
+        photos = re.findall(r'<img lang="ar" [^>]+src="(/images/reviews/note-[0-9]+\.webp)" alt="([^"]+)">', reviews)
+        captions = re.findall(r'<figcaption lang="he">([^<]+)</figcaption>', reviews)
+        assert len(photos) == reviews.count('<img') == reviews.count('class="customer-note"') > 1
+        assert len(set(src for src, _ in photos)) == len(photos)
+        assert all(re.search('[ء-ي]', text) for _, text in photos)
+        assert not any(re.search(r'(?:\d[\s()+.-]*){7}|@|https?://', text) for text in [t for _, t in photos] + captions)
         if prefix == 'he':
-            assert captions == originals and len(quotes) == len(originals)
-            assert all(re.search('[א-ת]', text) for text in quotes)
+            assert photos == originals and len(captions) == len(photos)
+            assert all(re.search('[א-ת]', text) for text in captions)
+        elif prefix == '':
+            assert not captions
+            originals = photos
+            # Only publish the selected crops. Exclude originals, extra files and embedded metadata.
+            assert set(photo_dir.iterdir()) == {root / src.lstrip('/') for src, _ in photos}
+            for photo in photo_dir.iterdir():
+                data = photo.read_bytes()
+                assert data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+                assert int.from_bytes(data[4:8], 'little') + 8 == len(data)
+                offset = 12
+                while offset < len(data):
+                    assert data[offset:offset+4] in {b'VP8 ', b'VP8L', b'VP8X', b'ALPH'}
+                    size = int.from_bytes(data[offset+4:offset+8], 'little')
+                    offset += 8 + size + (size % 2)
+                assert offset == len(data)
         else:
-            assert not captions and all(re.search('[ء-ي]', text) for text in quotes)
-            if prefix == '':
-                originals = quotes
-            else:
-                assert quotes == originals
+            assert photos == originals and not captions
         assert root / prefix / 'bon' / 'index.html' in pages
         for policy in ('privacy', 'accessibility', 'terms', 'cookies', 'cancellation'):
             assert root / prefix / policy / 'index.html' in pages
