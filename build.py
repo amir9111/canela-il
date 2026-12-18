@@ -60,11 +60,11 @@ for lang in ('he','ar'):
     flavor_count = str(len(FLAVORS))+t(' טעמים',' نكهات')
     descs = [t('שכבות של בצק רך וקינמון, ב־'+flavor_count+' לבחירה.','طبقات من العجينة الطريّة والقرفة، بـ'+flavor_count+' على ذوقكم.'),t('עוגיית ענק במילוי עשיר, עם או בלי תוספות.','كوكيز كبيرة بحشوة غنيّة، مع أو بدون إضافات.'),t('צ׳ורוס חמים בסוכר וקינמון עם רוטב שוקולד לטבילה.','تشوروس سخنة بالسكر والقرفة، مع صوص شوكولاتة للتغميس.'),t('בורקס עגלה עם ביצה קשה, חמוצים ורוטב הבית.','بوريك تركي مع بيضة مسلوقة ومخلّلات وصوص البيت.')]
     title=t('קנלה | מאפייה בנצרת','كانيلا | مخبز في الناصرة')+' · Canela Sweet Bakery'
-    description=t('סינמון רולס ב־'+flavor_count+', עוגיות קראמבל, צ׳ורוס ובורקס טורקי מהתנור של קנלה בנצרת. בחרו מאפים, מלאו את הסל ושלחו הזמנה בוואטסאפ.','سينامون رولز بـ'+flavor_count+'، كرامبل كوكيز، تشوروس وبوريك تركي من فرن كانيلا في الناصرة. اختاروا المخبوزات وأرسلوا طلبكم على واتساب.')
-    nav=[('ready',t('מארזים','بوكسات')),('menu',t('התפריט','المنيو')),('box',t('מארז אישי','بوكس خاص')),('bite',t('ביס ראשון','أوّل لقمة')),('story',t('הסיפור שלנו','حكايتنا')),('hosting',t('אירוח','ضيافة')),('order',t('שאלות וקשר','أسئلة وتواصل'))]
+    description=t('סינמון רולס ב־'+flavor_count+', עוגיות קראמבל, צ׳ורוס ובורקס טורקי בעבודת יד בקנלה. הזמינו בוואטסאפ למשלוח עד הבית בנצרת והסביבה.','سينامون رولز بـ'+flavor_count+'، كرامبل كوكيز، تشوروس وبوريك تركي بنعملها بإيدينا في كانيلا. اطلبوا عالواتساب ومنوصّل لباب البيت بالناصرة وضواحيها.')
+    nav=[('ready',t('מארזים','بوكسات')),('menu',t('התפריט','المنيو')),('box',t('מארז אישי','بوكس خاص')),('bite',t('ביס ראשון','أوّل لقمة')),('story',t('הסיפור שלנו','حكايتنا')),('reviews',t('מה כתבתם לנו','شو كتبتولنا')),('hosting',t('אירוח','ضيافة')),('order',t('שאלות וקשר','أسئلة وتواصل'))]
     navlinks=''.join(f'<a href="#{k}">{v}</a>' for k,v in nav)
     canon=site+t(HEBREW,ARABIC)
-    schema={'@context':'https://schema.org','@type':'Bakery','name':'Canela Sweet Bakery','url':canon,'telephone':'+972545222945','image':site+'/images/share.jpg','hasMenu':canon+'#menu','sameAs':[insta],'address':{'@type':'PostalAddress','addressLocality':t('נצרת','الناصرة'),'addressCountry':'IL'},'description':description}
+    schema={'@context':'https://schema.org','@type':'Bakery','name':'Canela Sweet Bakery','url':canon,'telephone':'+972545222945','image':site+'/images/share.jpg','hasMenu':canon+'#menu','sameAs':[insta],'address':{'@type':'PostalAddress','addressLocality':t('נצרת','الناصرة'),'addressCountry':'IL'},'areaServed':t('נצרת והסביבה','الناصرة وضواحيها'),'description':description}
     cart_title=t('הסל שלי','سلّتي')
     cart_open=t('לצפייה בסל','عرض السلّة')
     add=t('הוספה לסל','أضف للسلّة')
@@ -144,7 +144,7 @@ for lang in ('he','ar'):
   <link rel="stylesheet" href="/ready.css?v=16">
   <link rel="stylesheet" href="/reorder.css?v=16">
   <link rel="stylesheet" href="/cards.css?v=16">
-  <link rel="stylesheet" href="/service.css?v=16">
+  <link rel="stylesheet" href="/service.css?v=17">
   <link rel="stylesheet" href="/promo.css?v=16">
   {ticket_catalog(t,names,site)}
   <script src="/preferences.js?v=16" defer></script>
@@ -157,7 +157,7 @@ for lang in ('he','ar'):
   <script src="/promo.js?v=16" defer></script>
   <script src="/reorder.js?v=16" defer></script>
   <script src="/ready.js?v=16" defer></script>
-  <script src="/service.js?v=16" defer></script>
+  <script src="/service.js?v=17" defer></script>
   <script src="/showcase.js?v=12" defer></script>
   <script src="/box-scene.js" defer></script>
   <script src="/quiz.js?v=14" defer></script>
@@ -184,7 +184,7 @@ for lang in ('he','ar'):
   <div class="scene">{images}<div id="livefood" aria-hidden="true"><video id="mobile-reel" muted loop playsinline webkit-playsinline preload="none"></video></div><div class="light" aria-hidden="true"></div></div>
   <div class="wrap lead">
     <div class="copy">
-      <p class="origin">{pin}{t('מאפיית קנלה · נצרת','مخبز كانيلا · الناصرة')}<span></span></p>
+      <p class="origin">{pin}{t('משלוחים בנצרת והסביבה','توصيل بالناصرة وضواحيها')}<span></span></p>
       <h1 id="headline"><span>{headline1}</span><span class="accent">{headline2}{swash}</span></h1>
       {promo(t)}
       <p class="tagline">{t('סינמון רולס, עוגיות קראמבל וצ׳ורוס.','سينامون رولز، كرامبل كوكيز وتشوروس.')}<br>{t('ליד הקפה או במארז למישהו שאוהבים.','مع القهوة أو ببوكس لحدا بتحبّوه.')}</p>
@@ -223,7 +223,7 @@ for lang in ('he','ar'):
  </section>
 {box(t,svg,bag,xmark,plus,heart,chev,names,logo)}
  {bite(t)}
- <section id="story" class="story">
+ <section id="story" class="story" aria-labelledby="story-title">
    <div class="wrap split">
      <div class="story-pic reveal">
        <img src="/images/bakery.webp" loading="lazy" width="1000" height="1250" alt="{t('גלגול בצק עם סוכר וקינמון','لفّ العجينة مع السكر والقرفة')}">
@@ -235,10 +235,14 @@ for lang in ('he','ar'):
      </div>
      <div class="story-text reveal">
        <div class="kicker">{heart}{t('הסיפור שלנו','حكايتنا')}</div>
-       <h2>{t('הכול מתחיל בקינמון','كلّ شي ببلّش بالقرفة')}</h2>
-       <p>{t('עוד לפני שפותחים את התנור, הריח כבר ממלא את המטבח. מורחים את המילוי עד הקצוות, מגלגלים את הבצק ופורסים לשבלולים. אצלנו בקנלה, זה הרגע שבו מתחיל הסיפור של כל סינמון רול.','قبل ما نفتح الفرن، ريحة القرفة بتكون عبّت المطبخ. منوزّع الحشوة لآخر طرف، منلفّ العجينة ومنقطّعها حلقات. هيك بتبلّش حكاية كلّ سينامون رول عنا بكانيلا.')}</p>
-       <p>{t('יש מי שמתחילים בקצה השחום ויש מי שהולכים ישר ללב הרך. ואצלכם, איזה חלק ייגמר ראשון?','في منّا اللي ببلّش من الطرف المحمّر، وفي منّا اللي بروح دغري عالقلب الطريّ. وإنتو، من وين بتبلّشوا؟')}</p>
-       <a class="text-link" href="{insta}reel/DgiOZa1McR2/" {out}>{ig}{t('הסינמון רולס שלנו באינסטגרם','شوفوا السينامون رولز على إنستغرام')}</a>
+       <h2 id="story-title">{t('הכול התחיל בריח של קינמון','كلّ شي بلّش بريحة القرفة')}</h2>
+       <p>{t('אנחנו קנלה. התאהבנו באפייה ביתית וברגע הזה שבו ריח הקינמון ממלא את כל הבית. התחלנו עם סינמון רולס רכים ועסיסיים, וההודעות ששלחתם אחרי הביס הראשון עשו לנו חשק להמשיך ולהפתיע.','إحنا كانيلا. حبّينا الخَبز بالبيت، وبالذات اللحظة اللي فيها ريحة القرفة بتعبّي الدار كلّها. بلّشنا بسينامون رولز طريّة وغنيّة بالحشوة، ورسايلكم بعد أوّل لقمة شجّعتنا نكمّل ونجرّب نكهات جديدة.')}</p>
+       <p>{t('את הסינמון רולס אנחנו אופים מדי יום במגוון מילויים עשירים. מאז הצטרפו אליהם עוגיות ענק פריכות מבחוץ ורכות מבפנים, צ׳ורוס חמים ופריכים וגם בוריק טורקי חם למי שמתחשק לו משהו מלוח.','منخبز السينامون رولز طازة كلّ يوم بحشوات متنوّعة. ومعها صار عنا كوكيز كبيرة مقرمشة من برّا وطريّة من جوّا، وتشوروس سخنة ومقرمشة. ولمّا يكون عبالكم إشي مالح، في بوريك تركي سخن ومقرمش.')}</p>
+       <p>{t('אנחנו מכינים הכול בעבודת יד מחומרי גלם משובחים, ושולחים אליכם חם וטרי עד הבית בנצרת והסביבה.','منحضّر كلّ إشي بإيدينا من مكوّنات منختارها بعناية، ومنوصّله سخن وطازة لباب بيتكم بالناصرة وضواحيها.')}</p>
+       <div class="story-links">
+         <a class="text-link" href="#reviews">{t('מה כתבתם לנו','شو كتبتولنا')}{down}</a>
+         <a class="text-link" href="{insta}reel/DgiOZa1McR2/" {out}>{ig}{t('לסרטון באינסטגרם','الفيديو عالإنستغرام')}</a>
+       </div>
      </div>
    </div>
  </section>
@@ -288,7 +292,7 @@ for lang in ('he','ar'):
         </div>
       </fieldset>
       <div class="address" hidden>
-        <label for="city">{t('יישוב למשלוח','بلد التوصيل')}</label>
+        <label for="city">{t('יישוב למשלוח · נצרת והסביבה','بلد التوصيل · الناصرة وضواحيها')}</label>
         <input maxlength="65" name="city" id="city" autocomplete="address-level2" placeholder="{t('יישוב או שכונה','البلد أو الحيّ')}">
       </div>
       <fieldset class="pay-choice" aria-describedby="pay-help">

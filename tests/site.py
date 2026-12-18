@@ -1,5 +1,6 @@
 """Check the generated Pages tree before giving Wrangler access to it."""
 from html.parser import HTMLParser
+import re
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote
 
@@ -54,10 +55,30 @@ def validate():
         assert page.targets <= page.ids, (p, page.targets - page.ids)
         pages[p] = page
 
+    originals = []
     for prefix in ('', 'ar', 'he'):
         landing = pages[root / prefix / 'index.html']
         assert landing.order == 'https://wa.me/972545222945', landing.path
         assert {'ready-4','ready-6','ready-9','reorder','cart-cookie','menu'} <= landing.ids
+        assert {'story', 'reviews', 'notes-track', 'feedback', 'timing-area'} <= landing.ids
+        html = landing.path.read_text(encoding='utf-8')
+        area = 'נצרת והסביבה' if prefix == 'he' else 'الناصرة وضواحيها'
+        assert area in html.split('class="origin">', 1)[1].split('</p>', 1)[0]
+        reviews = html.split('id="reviews"', 1)[1].split('</section>', 1)[0]
+        assert '<img' not in reviews and 'href="#ready"' in reviews
+        quotes = re.findall(r'<blockquote>([^<]+)</blockquote>', reviews)
+        captions = re.findall(r'<figcaption lang="ar" dir="rtl">([^<]+)</figcaption>', reviews)
+        assert quotes and len(quotes) == len(set(quotes))
+        assert not any(re.search(r'(?:\d[\s()+.-]*){7}|@|https?://', text) for text in quotes + captions)
+        if prefix == 'he':
+            assert captions == originals and len(quotes) == len(originals)
+            assert all(re.search('[א-ת]', text) for text in quotes)
+        else:
+            assert not captions and all(re.search('[ء-ي]', text) for text in quotes)
+            if prefix == '':
+                originals = quotes
+            else:
+                assert quotes == originals
         assert root / prefix / 'bon' / 'index.html' in pages
         for policy in ('privacy', 'accessibility', 'terms', 'cookies', 'cancellation'):
             assert root / prefix / policy / 'index.html' in pages
