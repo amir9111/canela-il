@@ -341,7 +341,7 @@ function updateCounters() {
   cart.hidden=!total;
   cost.dir=partial?'rtl':'ltr';
   cost.textContent=partial?(tally().subtotal?tr('חלקי ','جزئي ')+amount:quote):amount;
-  cart.setAttribute('aria-label',total+' '+tr('לסל','للسلّة')+' '+cost.textContent+' · '+label);
+  $('#dock-description').textContent=total?label:'';
   dock.classList.toggle('with-cart',total>0);
   const sumLine=$('.basket-amount');
   sumLine.hidden=!total;
@@ -379,7 +379,7 @@ function cartRow(i) {
     const actions=document.createElement('div');
     const edit=document.createElement('button');
     edit.textContent=tr('עריכה','تعديل');
-    edit.setAttribute('aria-label',tr('עריכת טעמים','تعديل النكهات')+' · '+products[0]);
+    edit.setAttribute('aria-label',tr('עריכה של טעמים','تعديل النكهات')+' · '+products[0]);
     edit.onclick=window.openRolls;
     const remove=document.createElement('button');
     remove.textContent=tr('הסרה','حذف');

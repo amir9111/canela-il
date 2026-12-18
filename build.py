@@ -155,7 +155,7 @@ for lang in ('he','ar'):
   <script src="/prices.js?v=15" defer></script>
   <script src="/tastes.js?v=14" defer></script>
   <script src="/ticket.js?v=16" defer></script>
-  <script src="/shop.js?v=17" defer></script>
+  <script src="/shop.js?v=18" defer></script>
   <script src="/promo.js?v=16" defer></script>
   <script src="/reorder.js?v=16" defer></script>
   <script src="/ready.js?v=17" defer></script>

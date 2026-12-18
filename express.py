@@ -21,8 +21,9 @@ def express(t,svg,bag,wa,arrow,xmark,plus,minus):
         </div>'''
     return f'''<div class="dock" hidden>
       <button type="button" id="express-open" aria-haspopup="dialog" aria-controls="express">{bolt}<span>{start}</span>{arrow}</button>
-      <button type="button" id="dock-cart" data-opencart aria-haspopup="dialog" hidden>{bag}<b data-total>0</b>
+      <button type="button" id="dock-cart" data-opencart aria-haspopup="dialog" aria-describedby="dock-description" hidden>{bag}<b data-total>0</b>
         <span>{t('לסל','للسلّة')}</span><bdi class="dock-cost"></bdi></button>
+      <span class="sr-only" id="dock-description"></span>
     </div>
     <dialog id="express" aria-labelledby="ex-title">
       <div class="ex-sheet">

@@ -68,7 +68,7 @@ def validate():
         assert {'ready-4','ready-6','ready-9','reorder','cart-cookie','menu'} <= landing.ids
         assert {'story', 'reviews', 'notes-track', 'feedback', 'timing-area'} <= landing.ids
         html = landing.path.read_text(encoding='utf-8')
-        assert {'express', 'express-open', 'dock-cart', 'ex-next', 'express-send', 'ex-save', 'ex-fill', 'ex-edit'} <= landing.ids
+        assert {'express', 'express-open', 'dock-cart', 'dock-description', 'ex-next', 'express-send', 'ex-save', 'ex-fill', 'ex-edit'} <= landing.ids
         assert re.findall('data-ex-step="([1-3])"', html) == ['1','2','3']
         assert html.count('data-ex-key=') == 10 and html.count('data-ex-size=') == 4
         assert ('בתיאום מראש' if prefix == 'he' else 'بتنسيق مسبق') in html

@@ -73,7 +73,7 @@ def cart_extra(t,plus):
     return f'''<div id="cart-cookie" hidden>
       <img src="/images/item-1.webp" width="56" height="56" loading="lazy" alt="">
       <div><strong>{t('גם עוגייה ליד?','نضيف كوكيز؟')}</strong><span>{t('עוגיית ענק בלי תוספות','كوكيز كبيرة بدون إضافات')}</span></div>
-      <button type="button" aria-label="{t('הוספת עוגייה בלי תוספות','إضافة كوكيز بدون إضافات')}">{plus}<bdi dir="ltr"></bdi></button>
+      <button type="button"><span class="sr-only">{t('הוספת עוגייה בלי תוספות','إضافة كوكيز بدون إضافات')}</span>{plus}<bdi dir="ltr"></bdi></button>
     </div>
     <button type="button" class="cart-check" data-service="delivery" aria-haspopup="dialog">{t('שעות פעילות, זמני הכנה ומשלוח','ساعات العمل ووقت التحضير والتوصيل')}</button>'''
 
