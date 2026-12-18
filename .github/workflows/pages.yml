@@ -17,7 +17,8 @@ jobs:
       github.ref == 'refs/heads/main' &&
       github.repository == 'amir9111/canela-il' &&
       !github.event.repository.fork &&
-      (github.event.repository.private == false || vars.CANELA_FREE_CONFIRMED == 'true')
+      github.event.repository.visibility == 'public' &&
+      github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
